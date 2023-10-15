@@ -1,0 +1,7 @@
+print("Name: No.")
+print("Birthday: November 27, 2009")
+print("Age: 27")
+print("Favorite Color: Black")
+print("Favorite Food: Butter Chicken")
+print("Favorite Activity: Walking")
+print("No. is a creation of Elon Musk. Elon thought that No. was the smartest being to ever exist. But it turns out he was just dreaming.")
