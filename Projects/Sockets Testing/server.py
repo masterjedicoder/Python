@@ -16,4 +16,4 @@ while True:
     msg = "Welcome to the Server!"
     msg = f'{len(msg):<{HEADERSIZE}}' + msg
     
-    clientsocket.send(bytes("Welcome to Server!", "utf-8"))
+    clientsocket.send(bytes(msg, "utf-8"))
