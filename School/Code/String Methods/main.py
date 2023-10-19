@@ -14,6 +14,10 @@ print(a.casefold())
 a = "heLLo, wOrLD!"
 print(a.title())
 
+# .capitalize() - Capitalizes the first character in the string not of each word
+a = "hello, world!"
+print(a.capitalize())
+
 ## adding an 'is' to the beggining of these words checks if is these
 a = "hello"
 print(a.islower())
@@ -30,5 +34,39 @@ print(a.replace("H", "J"))
 # .split() - splits a string into a list where each word is a list item
 a = "Hello, World!"
 print(a.split(","))
+
+# len() - checks the length of the string
+a = "Hello, World!"
+print(len(a))
+
+# .isdigit() - checks if the varible is digits
+a = "123"
+print(a.isdigit())
+
+# .isalpha() - checks if all of string is an alphabetical charactar
+a = "Hello, World!"
+print(a.isalpha())
+a = "HelloWorld"
+print(a.isalpha())
+
+# .isalnum() - checks if all of string is alpha-numeric string, A string is alpha-numeric if all characters in the string are alpha-numeric and there is at least one character in the string.
+a = "Hello, World!"
+print(a.isalnum())
+a = "HelloWorld"
+print(a.isalnum())
+
+# .isdecimal -  checks if all characters in the string are decimals
+a = "Hello, World!"
+print(a.isdecimal())
+
+# .isprintable() - checks if all characters in the string are printiable
+a = "Hello, World!"
+print(a.isprintable())
+a = ("\nhello world!")
+print(a.isprintable())
+
+# .swapcase() - swaps all the cases in a string
+a = "Hello, World!"
+print(a.swapcase())
 
 ### My bad if I missed a few
