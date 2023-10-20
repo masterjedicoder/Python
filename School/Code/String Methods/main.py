@@ -69,4 +69,11 @@ print(a.isprintable())
 a = "Hello, World!"
 print(a.swapcase())
 
+# .center(x, y) - x is number that specifies how long a string should be. Y is waht that space should be filled with
+a = "Hello, World!"
+print(a.center(20))
+print(a.center(30, '.'))
+
+
+
 ### My bad if I missed a few
