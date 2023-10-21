@@ -5,7 +5,7 @@ import __future__ # Enables some features that will be available in future versi
 
 #import antigravity
 
-import __hello__ # import Hello World, Good way to test if import function is working or not
+#import __hello__ # import Hello World, Good way to test if import function is working or not
 
 print("")
 print("")
@@ -16,7 +16,7 @@ this.s
 print("")
 print("")
 
-import __phello__ # It was added in Python 3.11 as a tribute to Philip J. Fry, the main character of the animated sitcom Futurama
+#import __phello__ # It was added in Python 3.11 as a tribute to Philip J. Fry, the main character of the animated sitcom Futurama
 
 print("")
 print("")
