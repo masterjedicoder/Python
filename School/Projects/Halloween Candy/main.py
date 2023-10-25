@@ -1,54 +1,213 @@
 import time as t
 
 # Setting Up List(Tuples)
-fl = 'Fun-Size Hershys', 'Fun-Size Reeces Peices', 'Fun-Size Twix'
-mbl = 'Mini Twix', 'Mini Reeces Peices', 'Mini Kit Kat'
-cl = 'Kit-Kat', 'Hershys', 'Heathbar', 'Twix'
-ml = 'MnM\'s',
-sl = 'Candy', 'Foods from Suspicous Strangers'
+bl = []
+fl = ['Fun-Size Hershys', 'Fun-Size Reeces Peices', 'Fun-Size Twix']
+mbl = ['Mini Twix', 'Mini Reeces Peices', 'Mini Kit Kat']
+cl = ['Kit-Kat', 'Hershys', 'Heathbar', 'Twix']
+ml = ['MnM\'s']
+sl = ['Candy', 'Foods from Suspicous Strangers']
 
-# Setting up Conversion
-converter = {'grams_to_pounds': 0.002204622621848776}
+running = True
 
-# Title
-title = "Halloween Candy Scale"
+    
+# Functions
+def edit_fl():
+    print(fl)
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                fl.append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                fl[position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in fl: 
+                    fl.remove(item)
+            elif ask.lower() == 'clear':
+                fl.clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", fl)
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
 
-print(title.center(65, "-"))
+def edit_mbl():
+    print(mbl)
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                mbl.append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                mbl[position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in mbl: 
+                    mbl.remove(item)
+            elif ask.lower() == 'clear':
+                mbl.clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", mbl)
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
 
-while True:
-    try:
-        funsize = int(input("Funsize: You have how many? "))
-        t.sleep(1)
-        minibar = int(input("Minibar: You have how many? "))
-        t.sleep(1)
-        choco = int(input("Choco:You have how many? "))
-        t.sleep(1)
-        mandn = int(input("M&N: You have how many? "))
-        t.sleep(1)
-        sweets = int(input("Sweets: You have how many? "))
-        t.sleep(1)
-        break
-    except Exception as e:
-        print(f"An error has occured {e}")
+def edit_cl():
+    print(cl)
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                cl.append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                cl[position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in cl: 
+                    cl.remove(item)
+            elif ask.lower() == 'clear':
+                cl.clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", cl)
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
 
-funWeight, miniw, chocow, mandnw, sweetw = 14, 8.6, 20, 0.9, 25
+def edit_ml():
+    print(ml)
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                ml.append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                ml[position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in ml: 
+                    ml.remove(item)
+            elif ask.lower() == 'clear':
+                ml.clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", ml)
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
 
-wight_grams = float((funsize*funWeight)+(minibar*miniw)+(mandn*mandnw)+(choco*chocow)+(sweets*sweetw))
+def edit_sl():
+    print(sl)
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                sl.append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                sl[position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in sl: 
+                    sl.remove(item)
+            elif ask.lower() == 'clear':
+                sl.clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", sl)
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
 
-print("")
-print("")
-print("In grams you have", wight_grams)
-print("")
-print("But I shall simplify this measurement for your puny little mortal eyes")
-wight_pounds = round(wight_grams * converter['grams_to_pounds'], 2)
 
-print("")
+if __name__ == '__main__':
+    # Question
+    yes_no = input("Do you want details of what foods are? ")
+    if yes_no.lower() == 'yes':
+        print(fl)
+        print(mbl)
+        print(cl)
+        print(ml)
+        print(sl)
 
-print(f"You have {wight_pounds} lbs. In case you're wondering, 'lbs' stands for pounds. We use it because 'lbs' stands for 'Libra Pondo', a Latin phrase meaning 'a pound by weight'. 'Lb' comes from 'Libra', and 'pound' comes from 'Pondo'.")
-too = "Too much why you have too much"
-lot = "Lots of candy"
-avg = "Thats avg"
-print("")
-print("")
-print("")
-print(too) if wight_grams >= 30 else print(lot) if wight_grams >= 20 else print(avg) if wight_grams < 20 else print("Do better")
+    # Setting up Conversion
+    converter = {'grams_to_pounds': 0.002204622621848776}
+
+    # Title
+    title = "Halloween Candy Scale"
+
+    print(title.center(62, "-"))
+
+    while True:
+        try:
+            funsize = int(input("Funsize: You have how many? "))
+            t.sleep(0.5)
+            minibar = int(input("Minibar: You have how many? "))
+            t.sleep(0.2)
+            choco = int(input("Choco:You have how many? "))
+            t.sleep(0.8)
+            mandn = int(input("M&N: You have how many? "))
+            t.sleep(1.2)
+            sweets = int(input("Sweets: You have how many? "))
+            t.sleep(0.4)
+            break
+        except Exception as e:
+            print(f"An error has occured {e}")
+
+    funWeight, miniw, chocow, mandnw, sweetw = 14, 8.6, 20, 0.9, 25
+
+    wight_grams = float((funsize*funWeight)+(minibar*miniw)+(mandn*mandnw)+(choco*chocow)+(sweets*sweetw))
+
+    print("")
+    print("")
+    print("In grams you have", wight_grams)
+    print("")
+    print("But I shall simplify this measurement for your puny little mortal eyes")
+    wight_pounds = round(wight_grams * converter['grams_to_pounds'], 2)
+
+    print("")
+
+    print(f"You have {wight_pounds} lbs.")
+    ans = input("Would you like to know more? ")
+    know = "In case you're wondering, 'lbs' stands for pounds. We use it because 'lbs' stands for 'Libra Pondo', a Latin phrase meaning 'a pound by weight'. 'Lb' comes from 'Libra', and 'pound' comes from 'Pondo'."
+    print(know) if ans.lower() == 'yes' else None
+    too = "Too much why you have too much"
+    lot = "Lots of candy"
+    avg = "Thats avg"
+    print("")
+    print("")
+    print("")
+    print(too) if wight_grams >= 30 else print(lot) if wight_grams >= 20 else print(avg) if wight_grams < 20 else print("Do better")
+    print("")
+    print("")
+
+    while running:
+        mendlist = input("Would you like to edit a list? ")
+        if mendlist.lower() == 'yes':
+            listchecker = input("What List do you want to edit? Funsize, Minibars, Chocolate, MnM or Sweets?\n")
+            edit_fl() if listchecker.lower() == 'funsize' else edit_mbl() if listchecker.lower() == 'minibar' else edit_cl() if listchecker.lower() == 'chocolate' else edit_ml() if listchecker.lower() == 'MnM' else edit_sl() if listchecker.lower() == 'sweets' else None
+        else:
+            running = False
