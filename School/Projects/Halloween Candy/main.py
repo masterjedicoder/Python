@@ -1,17 +1,52 @@
 import time as t
 
 # Setting Up List(Tuples)
-bl = []
+# bl = []
 fl = ['Fun-Size Hershys', 'Fun-Size Reeces Peices', 'Fun-Size Twix']
 mbl = ['Mini Twix', 'Mini Reeces Peices', 'Mini Kit Kat']
 cl = ['Kit-Kat', 'Hershys', 'Heathbar', 'Twix']
 ml = ['MnM\'s']
 sl = ['Candy', 'Foods from Suspicous Strangers']
 
+lists = {
+    'fl': ['Fun-Size Hershys', 'Fun-Size Reeces Peices', 'Fun-Size Twix'],
+    'mbl': ['Mini Twix', 'Mini Reeces Peices', 'Mini Kit Kat'],
+    'cl': ['Kit-Kat', 'Hershys', 'Heathbar', 'Twix'],
+    'ml': ['MnM\'s'],
+    'sl': ['Candy', 'Foods from Suspicous Strangers']
+}
+
 running = True
 
     
 # Functions
+
+def edit_list(list_name):
+    print(lists[list_name])
+    while True:
+        try:
+            ask = str(input("Would you like to add, edit, remove, clear or stop? "))
+            if ask.lower() == 'add':
+                item = str(input("What do you want to add?"))
+                lists[list_name].append(item)
+            elif ask.lower() == 'edit':
+                position = int(input("Write the position that you want to edit(num 0=1, 1=2, 2=3...): "))
+                replacement = str(input("What do you want to replace it with? "))
+                lists[list_name][position] = replacement
+            elif ask.lower() == 'remove':
+                item = str(input("What do you want to remove?"))
+                if item in lists[list_name]: 
+                    lists[list_name].remove(item)
+            elif ask.lower() == 'clear':
+                lists[list_name].clear()
+            elif ask.lower() == 'stop':
+                print("Final list: ", lists[list_name])
+                break
+            else:
+                print("Please input a valid input")
+        except Exception as e:
+            print("An error occurred: ", e)
+
 def edit_fl():
     print(fl)
     while True:
@@ -147,6 +182,7 @@ if __name__ == '__main__':
     # Question
     yes_no = input("Do you want details of what foods are? ")
     if yes_no.lower() == 'yes':
+        # print(lists)
         print(fl)
         print(mbl)
         print(cl)
@@ -209,5 +245,6 @@ if __name__ == '__main__':
         if mendlist.lower() == 'yes':
             listchecker = input("What List do you want to edit? Funsize, Minibars, Chocolate, MnM or Sweets?\n")
             edit_fl() if listchecker.lower() == 'funsize' else edit_mbl() if listchecker.lower() == 'minibar' else edit_cl() if listchecker.lower() == 'chocolate' else edit_ml() if listchecker.lower() == 'MnM' else edit_sl() if listchecker.lower() == 'sweets' else None
+            # edit_list('fl') if listchecker.lower() == 'funsize' else edit_list('mbl') if listchecker.lower() == 'minibar' else edit_list('cl') if listchecker.lower() == 'chocolate' else edit_list('ml') if listchecker.lower() == 'MnM' else edit_list('sl') if listchecker.lower() == 'sweets' else None
         else:
             running = False
