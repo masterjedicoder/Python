@@ -90,7 +90,7 @@ def GET_EDIT_FINAL_LIST(running, edit_list):
             # edit_fl() if listchecker.lower() == 'funsize' else edit_mbl() if listchecker.lower() == 'minibar' else edit_cl() if listchecker.lower() == 'chocolate' else edit_ml() if listchecker.lower() == 'MnM' else edit_sl() if listchecker.lower() == 'sweets' else None
             edit_list('fl') if listchecker.lower() == 'funsize' else edit_list('mbl') if listchecker.lower() == 'minibar' else edit_list('cl') if listchecker.lower() == 'chocolate' else edit_list('ml') if listchecker.lower() == 'MnM' else edit_list('sl') if listchecker.lower() == 'sweets' else None
         else:
-            print 
+            print(lists)
             running = False
 
 def GRAMSTOPOUNDSPRINT(converter, wight_grams):
