@@ -32,17 +32,44 @@ isRunning = True
 if __name__ == '__main__':
     while isRunning:
         shape = input("Which shape would you like to calculate the perimeter of? \n ['triangle', 'circle', 'square', 'rectangle', 'parallelogram', 'trapezoid'] : ")
+
         if shape not in shapes:
             print(f"Cannot compute perimeter of shape: {shape}")
+
         else:
-            sides = list(map(float, input("Enter the lengths of the sides separated by spaces: ").split()))
+            if shape.lower() == 'triangle':
+                sides = list(map(float, input("Enter the lengths of the sides separated by spaces (3): ").split()))
+
+            elif shape.lower() == 'circle':
+                sides = list(map(float, input("Enter the length of the radius (1): ").split()))
+
+            elif shape.lower() == 'square':
+                sides = list(map(float, input("Enter the length of the side (1): ").split()))
+
+            elif shape.lower() == 'rectangle':
+                sides = list(map(float, input("Enter the length and width in their respective order (2): ").split()))
+
+            elif shape.lower() == 'parallelogram':
+                sides = list(map(float, input("Enter the lengths of the base and the side separated by spaces (2): ").split()))
+
+            elif shape.lower() == 'trapezoid':
+                sides = list(map(float, input("Enter the lengths separated by spaces (4): ").split()))
+
+            else:
+                None
+
             try:
                 print(f"The perimeter is {shapes[shape](*sides)}.")
+                
+            except ValueError:
+                print("Invalid input. Please enter numbers only.")
             except TypeError:
                 print("Invalid number of sides provided for the chosen shape.")
+
         end = input("Do you want to continue? (y/n): ")
         if end.lower() == 'n':
             print("Thank You for Trying")
             isRunning = False
+
         else:
             None
