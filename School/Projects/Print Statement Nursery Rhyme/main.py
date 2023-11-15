@@ -1,0 +1,6 @@
+print("STAR LIGHT, STAR BRIGHT".center(62))
+print("".center(62,'-'))
+print("Star light, star bright".center(62))
+print("First star I see tonight".center(62))
+print("I wish I may, I wish I might".center(62))
+print("Have this wish I wish tonight".center(62))
