@@ -21,7 +21,7 @@ foods = {
     'brownies': 1.52,
     'oranges': 4.97,
     'rice': 1.00,
-    'mystery-special': 14852256273.36732546732264562
+    'mystery-special': random.uniform(1.564648584574975, 124541134.51576916458971692345256647297836258362984736235)
 }
 
 # This function prints the title and calls the function to take the user's order.
