@@ -1,6 +1,6 @@
 import random
 
-# Prints stuff in Bold using unicode strings
+# This function converts regular text to bold unicode characters
 def bold(text):
     result = ''
     for c in text:
@@ -12,8 +12,11 @@ def bold(text):
             result += c
     return result
 
-# INITIALIZATION
+# Center alignment for the title
 CENTER = 62
+
+# Dictionary to store the final order and their quantities
+final_order = {}
 
 # List of foods and their prices
 foods = {
@@ -22,6 +25,11 @@ foods = {
     'oranges': 4.97,
     'rice': 1.00,
     'mystery-special': random.uniform(1.564648584574975, 124541134.51576916458971692345256647297836258362984736235)
+}
+
+# The Black Market
+secret_menu = {
+    'golden-egg': 999.99
 }
 
 # This function prints the title and calls the function to take the user's order.
@@ -45,10 +53,16 @@ def takeOrder():
         your_order = input("Your Order? ")
         # If the user is done ordering, break the loop.
         if your_order.lower() == "done":
+            print(f"You Ordered {final_order}")
             getTotalCost(total_cost)
             break
+        # If the user says 'secret', reveal the secret menu.
+        elif your_order.lower() == "secret":
+            print("Welcome to the blackmarket")
+            print("You've unlocked the secret menu!")
+            foods.update(secret_menu)
         # If the user orders something not in the list, print a message and continue the loop.
-        if your_order.lower() not in [food.lower() for food in foods.keys()]:
+        elif your_order.lower() not in [food.lower() for food in foods.keys()]:
             print()
             print("Sorry about that, we don't have your order.")
             print()
@@ -56,6 +70,8 @@ def takeOrder():
         else:
             total_cost += foods[your_order.lower()]
             print(f"You Ordered {your_order.title()}")
+            # Add the ordered item to the final_order dictionary and increment its count
+            final_order[your_order.title()] = final_order.get(your_order.title(), 0) + 1
             print()
 
 # This function prints the total cost.
