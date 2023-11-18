@@ -1,3 +1,99 @@
 import random
-x = random.randint(3,4)
-print(x)
+
+# List of possible states
+states = ['rock', 'paper', 'scissors']
+
+# Variables to keep track of wins
+comp_wins = 0
+user_wins = 0
+
+# Function for computer's choice
+def comp_choice():
+    # Computer picks a random choice from the states
+    comp_picks = random.choice(states)
+    return comp_picks
+
+# Function for user's choice
+def user_choice():
+    # User inputs their choice
+    user_picks = input('Please Choose your Move: ').lower()  # Convert the input to lowercase
+    # Check if the user's choice is valid
+    if user_picks in ['r', 'rock']:
+        return 'rock'
+    elif user_picks in ['p', 'paper']:
+        return 'paper'
+    elif user_picks in ['s', 'scissors']:
+        return 'scissors'
+    elif user_picks == 'magic':  # Easter egg trigger
+        print("Congratulations! You've found the secret easter egg! 🎉")
+        return user_choice()  # Ask for the user's choice again
+    else:
+        return user_picks
+
+# Function to setup the game
+def setup():
+    print("This is a game of rock paper scissors".title().center(62))
+    print(f"Your moves are {states}".center(62))
+    print("Though You can put 'r', 'p', 's'".center(62))
+    print("Enter 'Quit' or 'q' to end the game".center(62))
+    print()
+
+# Function for the gameplay
+def game_play(comp_choice, user_choice):
+    global comp_wins, user_wins
+    # Check for tie
+    if comp_choice == user_choice:
+        print(f"Tie! You both chose {user_choice.title()}")
+        print()
+        
+    # Check for computer win scenarios
+    elif (comp_choice == 'rock' and user_choice == 'scissors') or \
+         (comp_choice == 'scissors' and user_choice == 'paper') or \
+         (comp_choice == 'paper' and user_choice == 'rock'):
+        comp_wins += 1
+        print(f"Computer Won! {comp_choice.title()} beats {user_choice.title()}!")
+        print()
+        
+    # Check for user win scenarios
+    elif (user_choice == 'rock' and comp_choice == 'scissors') or \
+         (user_choice == 'scissors' and comp_choice == 'paper') or \
+         (user_choice == 'paper' and comp_choice == 'rock'):
+        user_wins += 1
+        print(f"User Won! {user_choice.title()} beats {comp_choice.title()}!")
+        print()
+        
+    # Check for quit command
+    elif user_choice in ['quit', 'q']:
+        print()
+        print(f"The Computer Won: {comp_wins} times")
+        print(f"While You Won: {user_wins} times")
+        if user_wins > comp_wins:
+            print("Yay, you beat the Computer")
+            print()
+        elif user_wins == 0 and comp_wins >= user_wins:
+            print("Wow... You didn't win even once... That's Just sad")
+            print()
+        elif user_wins < comp_wins:
+            print("Ha, Imagine losing to a computer!")
+            print()
+        print("Thanks for playing")
+        quit()
+    
+    # If none of the above conditions are met, print an error message
+    else:
+        print("Invalid input. Please enter either 'rock', 'paper', 'scissors', or 'quit'.")
+        print()
+
+# Main function to run the game
+def main():
+    setup()
+    while True:
+        # Get the computer's and user's choices
+        comp = comp_choice()
+        user = user_choice()
+        # Play the game with the chosen moves
+        game_play(comp, user)
+
+
+if __name__ == '__main__':
+    main()
