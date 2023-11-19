@@ -26,9 +26,9 @@ def get_user_guess():
             elif num < sol_num:
                 print(f"{num} is too small")
                 print()
-            
+
             # If no error, break the loop
-            break  
+            break
         except ValueError:
             # If the user enters a non-integer value, catch the ValueError exception
             print("Error: Please enter an integer.")
