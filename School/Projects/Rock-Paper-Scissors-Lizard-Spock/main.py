@@ -1,76 +1,114 @@
 import random
 
-comp_state = ''
-player_state = ''
+# List of possible states
+states = ['rock', 'paper', 'scissors', 'lizard', 'spock']
 
-def welcome_prompt():
-    print("ROCK PAPER SCISSORS LIZARD SPOCK")        
-    print(f"Rules: Scissors cuts paper, Paper covers rock, Rock crushes lizard, Lizard poisons Spock, Spock smashes scissors, Scissors decapitates lizard, Lizard eats paper, Paper disproves Spock, Spock vaporizes rock, Rock crushes scissors")
+# Variables to keep track of wins
+comp_wins = 0
+user_wins = 0
 
-def player_move():
-    player = input("Pick either Rock, Paper, Scissors, Lizard or Spock: ").casefold()
-    
-    if player == ("Rock"):
-        print("You used Rock!") 
-        player_state = 'rock'
+# Function for computer's choice
+def comp_choice():
+    # Computer picks a random choice from the states
+    comp_picks = random.choice(states)
+    return comp_picks
 
-    elif player == ("Paper"):        
-        print("You used Paper!")
-        player_state = 'paper'
-
-    elif player == ("Scissors"):
-        print("You used Scissors!")
-        player_state = 'scissors'
-    
-    elif player == ("Lizard"):
-        print("You used Lizard!")
-        player_state = 'lizard'
-    
-    elif player == ("Spock"):
-        print("You used Spock!")
-        player_state = 'spock'
-
+# Function for user's choice
+def user_choice():
+    # User inputs their choice
+    user_picks = input('Please Choose your Move: ').lower()  # Convert the input to lowercase
+    # Check if the user's choice is valid
+    if user_picks in ['r', 'rock']:
+        return 'rock'
+    elif user_picks in ['p', 'paper']:
+        return 'paper'
+    elif user_picks in ['s', 'scissors']:
+        return 'scissors'
+    elif user_picks in ['l', 'lizard']:
+        return 'scissors'
+    elif user_picks in ['sp', 'spock']:
+        return 'scissors'
+    elif user_picks == 'pony':  # Easter egg trigger
+        print("""
+              Congratulations! You've found the secret pony!
+              Back in Young Sheldon, Sheldon and Missy came up with a game of
+              Rock, Paper, Scissors, Candy, Pony to settle disagreements
+              """)
+        return user_choice() # Ask for the user's choice again
     else:
-        print("Invalid input, please use givin inputs")
-        return player_move()
+        return user_picks
 
-def comp_move():
-    comp = random.randint(0, 4)
+# Function to setup the game
+def setup():
+    print("This is a game of rock paper scissors lizard spock".title().center(62))
+    print(f"Your moves are {states}".center(62))
+    print("Though You can put 'r', 'p', 's', 'l', 'sp'".center(62))
+    print("""
+          Scissors cuts paper and decapitates lizard
+          Paper disproves Spock and covers Rock
+          Rock crushes lizard and scissors
+          Lizard eats Paper and poisons Spock
+          Spock smashes Scissors and vaporizes Rock
+          """)
+    print("Enter 'Quit' or 'q' to end the game".center(62))
+    print()
+
+# Function for the gameplay
+def game_play(comp_choice, user_choice):
+    global comp_wins, user_wins
+    # Check for tie
+    if comp_choice == user_choice:
+        print(f"Tie! You both chose {user_choice.title()}")
+        print()
+        
+    # Check for computer win scenarios
+    elif (comp_choice == 'rock' and user_choice == 'scissors') or \
+         (comp_choice == 'scissors' and user_choice == 'paper') or \
+         (comp_choice == 'paper' and user_choice == 'rock'):
+        comp_wins += 1
+        print(f"Computer Won! {comp_choice.title()} beats {user_choice.title()}!")
+        print()
+        
+    # Check for user win scenarios
+    elif (user_choice == 'rock' and comp_choice == 'scissors') or \
+         (user_choice == 'scissors' and comp_choice == 'paper') or \
+         (user_choice == 'paper' and comp_choice == 'rock'):
+        user_wins += 1
+        print(f"User Won! {user_choice.title()} beats {comp_choice.title()}!")
+        print()
+        
+    # Check for quit command
+    elif user_choice in ['quit', 'q']:
+        print()
+        print(f"The Computer Won: {comp_wins} times")
+        print(f"While You Won: {user_wins} times")
+        if user_wins > comp_wins:
+            print("Yay, you beat the Computer")
+            print()
+        elif user_wins == 0 and comp_wins >= user_wins:
+            print("Wow... You didn't win even once... That's Just sad")
+            print()
+        elif user_wins < comp_wins:
+            print("Ha, Imagine losing to a computer!")
+            print()
+        print("Thanks for playing")
+        quit()
     
-    if comp == 0:
-        print("Computer used Rock!")
-        comp_state = 'rock'
-    elif comp == 1:
-        print("Computer used Scissors!")
-        comp_state = 'sissors'
-    elif comp == 2:
-        print("Computer used Paper!")
-        comp_state = 'paper'
-    elif comp == 3:
-        print("Computer used Lizard!")
-        comp_state = 'lizard'
-    elif comp == 4:
-        print("Computer used Spock!")
-        comp_state = 'spock'
-    
-def compare_moves(player_move, comp_move):
-    if comp_state == player_state:
-        print("It's a tie!")
-        print(f"{player_state} is equal to {comp_state}")
+    # If none of the above conditions are met, print an error message
+    else:
+        print("Invalid input. Please enter either 'rock', 'paper', 'scissors', 'lizard', 'spock', or 'quit'.")
+        print()
+
+# Main function to run the game
+def main():
+    setup()
+    while True:
+        # Get the computer's and user's choices
+        comp = comp_choice()
+        user = user_choice()
+        # Play the game with the chosen moves
+        game_play(comp, user)
 
 
-states = ["rock", "paper", "scissors", "spock", "lizard"]
-#comp = states[random.randint(0, 3)]
-comp = random.choice(states)
-
-running = True
-while running:
-    player = input("Pick either Rock, Paper, Scissors, Lizard or Spock: ").casefold()
-    
-    print(f"\nYou chose {player}, computer chose {comp}.")
-    
-    if player == comp:
-        print("There is a Tie!")
-    #elif player == 
-    
-    running = False
+if __name__ == '__main__':
+    main()
