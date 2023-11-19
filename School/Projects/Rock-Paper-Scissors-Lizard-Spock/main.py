@@ -1,5 +1,15 @@
 import random
 
+
+# Define a dictionary for the unique endings
+endings = {
+    'scissors': {'paper': 'cuts', 'lizard': 'decapitates'},
+    'paper': {'rock': 'covers', 'spock': 'disproves'},
+    'rock': {'lizard': 'crushes', 'scissors': 'crushes'},
+    'lizard': {'spock': 'poisons', 'paper': 'eats'},
+    'spock': {'scissors': 'smashes', 'rock': 'vaporizes'}
+}
+
 # List of possible states
 states = ['rock', 'paper', 'scissors', 'lizard', 'spock']
 
@@ -25,9 +35,9 @@ def user_choice():
     elif user_picks in ['s', 'scissors']:
         return 'scissors'
     elif user_picks in ['l', 'lizard']:
-        return 'scissors'
+        return 'lizard'
     elif user_picks in ['sp', 'spock']:
-        return 'scissors'
+        return 'spock'
     elif user_picks == 'pony':  # Easter egg trigger
         print("""
               Congratulations! You've found the secret pony!
@@ -62,19 +72,15 @@ def game_play(comp_choice, user_choice):
         print()
         
     # Check for computer win scenarios
-    elif (comp_choice == 'rock' and user_choice == 'scissors') or \
-         (comp_choice == 'scissors' and user_choice == 'paper') or \
-         (comp_choice == 'paper' and user_choice == 'rock'):
+    elif comp_choice in endings and user_choice in endings[comp_choice]:
         comp_wins += 1
-        print(f"Computer Won! {comp_choice.title()} beats {user_choice.title()}!")
+        print(f"Computer Won! {comp_choice.title()} {endings[comp_choice][user_choice]} {user_choice.title()}!")
         print()
-        
+
     # Check for user win scenarios
-    elif (user_choice == 'rock' and comp_choice == 'scissors') or \
-         (user_choice == 'scissors' and comp_choice == 'paper') or \
-         (user_choice == 'paper' and comp_choice == 'rock'):
+    elif user_choice in endings and comp_choice in endings[user_choice]:
         user_wins += 1
-        print(f"User Won! {user_choice.title()} beats {comp_choice.title()}!")
+        print(f"User Won! {user_choice.title()} {endings[user_choice][comp_choice]} {comp_choice.title()}!")
         print()
         
     # Check for quit command
