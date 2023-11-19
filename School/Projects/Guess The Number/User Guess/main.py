@@ -2,7 +2,7 @@ import random
 
 # Generate a random integer between 1 and 10000
 sol_num = random.randint(1, 10000)
-print(sol_num)
+
 
 def get_user_guess():
     # This loop will continue until a valid guess is made or an exception is caught
