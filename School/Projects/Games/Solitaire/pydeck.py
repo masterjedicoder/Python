@@ -9,6 +9,3 @@ def shuffle(deck):
     random.shuffle(deck)
     return deck
 shuffle(deck)
-
-def draw_card(deck):
-    return deck.pop(0)
