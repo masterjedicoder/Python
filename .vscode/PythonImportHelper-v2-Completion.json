@@ -226,20 +226,20 @@
         "documentation": {}
     },
     {
+        "label": "random,",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "random.",
+        "description": "random.",
+        "detail": "random.",
+        "documentation": {}
+    },
+    {
         "label": "partial",
         "importPath": "functools",
         "description": "functools",
         "isExtraImport": true,
         "detail": "functools",
-        "documentation": {}
-    },
-    {
-        "label": "pydeck",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "pydeck",
-        "description": "pydeck",
-        "detail": "pydeck",
         "documentation": {}
     },
     {
