@@ -34,4 +34,5 @@ filename = yd.download(download_path)
 
 # Convert mp4 audio to mp3
 audio = AudioFileClip(filename)
-audio.write_audiofile(os.path.join(download_path, yt.title + ".mp3"))
+mp3_filename = os.path.join(download_path, yt.title + ".mp3")
+audio.write_audiofile(mp3_filename)
