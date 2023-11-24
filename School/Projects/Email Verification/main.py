@@ -38,7 +38,8 @@ def is_not_too_long(password):
     return len(password) <= 12
 
 at = '@'
-special_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\', '>']
+special_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\']
+print(special_char)
 valid = False
 while not valid:
     password = input("Enter aan email: ")

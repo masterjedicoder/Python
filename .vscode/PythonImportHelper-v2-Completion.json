@@ -2620,7 +2620,7 @@
         "kind": 2,
         "importPath": "School.Projects.Email Verification.main",
         "description": "School.Projects.Email Verification.main",
-        "peekOfCode": "def has_no_spaces(password):\n    return ' ' not in password\ndef is_long_enough(password):\n    return len(password) >= 6\ndef is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\\\', '>']\nvalid = False\nwhile not valid:",
+        "peekOfCode": "def has_no_spaces(password):\n    return ' ' not in password\ndef is_long_enough(password):\n    return len(password) >= 6\ndef is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\\\']\nprint(special_char)\nvalid = False",
         "detail": "School.Projects.Email Verification.main",
         "documentation": {}
     },
@@ -2629,7 +2629,7 @@
         "kind": 2,
         "importPath": "School.Projects.Email Verification.main",
         "description": "School.Projects.Email Verification.main",
-        "peekOfCode": "def is_long_enough(password):\n    return len(password) >= 6\ndef is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\\\', '>']\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)",
+        "peekOfCode": "def is_long_enough(password):\n    return len(password) >= 6\ndef is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\\\']\nprint(special_char)\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")",
         "detail": "School.Projects.Email Verification.main",
         "documentation": {}
     },
@@ -2638,7 +2638,7 @@
         "kind": 2,
         "importPath": "School.Projects.Email Verification.main",
         "description": "School.Projects.Email Verification.main",
-        "peekOfCode": "def is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\\\', '>']\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []\n    if not has_at(password, at):",
+        "peekOfCode": "def is_not_too_long(password):\n    return len(password) <= 12\nat = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\\\']\nprint(special_char)\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []",
         "detail": "School.Projects.Email Verification.main",
         "documentation": {}
     },
@@ -2647,7 +2647,7 @@
         "kind": 5,
         "importPath": "School.Projects.Email Verification.main",
         "description": "School.Projects.Email Verification.main",
-        "peekOfCode": "at = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\\\', '>']\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []\n    if not has_at(password, at):\n        reasons.append(\"Needs @.\")\n    else:",
+        "peekOfCode": "at = '@'\nspecial_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\\\']\nprint(special_char)\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []\n    if not has_at(password, at):\n        reasons.append(\"Needs @.\")",
         "detail": "School.Projects.Email Verification.main",
         "documentation": {}
     },
@@ -2656,7 +2656,7 @@
         "kind": 5,
         "importPath": "School.Projects.Email Verification.main",
         "description": "School.Projects.Email Verification.main",
-        "peekOfCode": "special_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '\\\\', '>']\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []\n    if not has_at(password, at):\n        reasons.append(\"Needs @.\")\n    else:\n        password.split('@')",
+        "peekOfCode": "special_char = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '+', '?', '/', '_', '=', ',', '<', '>', '\\\\']\nprint(special_char)\nvalid = False\nwhile not valid:\n    password = input(\"Enter aan email: \")\n    print(password)\n    reasons = []\n    if not has_at(password, at):\n        reasons.append(\"Needs @.\")\n    else:",
         "detail": "School.Projects.Email Verification.main",
         "documentation": {}
     },
@@ -4350,6 +4350,33 @@
         "description": "School.Projects.Tables.Multiplication Table.main",
         "peekOfCode": "WIDTH = 3\n# --------------------------------------------------------------------------\ndef print_row(n):\n    \"\"\"\n    Prints a row of the multiplication table for a given number.\n    Args:\n    n (int): The number for which to print the multiplication table.\n    \"\"\"\n    # Loops from START to END\n    for i in range(START, END+1):",
         "detail": "School.Projects.Tables.Multiplication Table.main",
+        "documentation": {}
+    },
+    {
+        "label": "place_board",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:\n            print('\\n' + '-'*10)\n    print()\ndef update_board(row, col, player):\n    if board[row][col] == 'E':\n        board[row][col] = player",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "update_board",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == 'E':\n        board[row][col] = player\nplace_board()\nprint()\nupdate_board(0, 0, 'X')\nprint()\nplace_board()",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "board",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "board = [\n    ['E', 'E', 'E'],\n    ['E', 'E', 'E'],\n    ['E', 'E', 'E']\n]\ndef place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:",
+        "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     }
 ]
