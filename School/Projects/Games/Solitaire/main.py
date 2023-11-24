@@ -4,7 +4,7 @@ from functools import partial
 
 import pydeck
 
-# ─── User Inputh Stuff ─────────────────────────────────────────────────────────
+# ─── User Input Stuff ─────────────────────────────────────────────────────────
 
 # Function to draw a card from the deck
 def Draw_Card(draw_pile, deck):
