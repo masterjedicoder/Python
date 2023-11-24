@@ -1,37 +1,37 @@
 from math import pi # Imports the math library for pi
 
-# Calculates the triangle area
-def triangle_area(b, h):
-    return ((b * h)/2)
+# Calculates the cone volume
+def cone_volume(r, h):
+    return (pi * (r**2) * (h / 3))
 
-# Calculates the circle area
-def circle_area(r):
-    return (pi * (r**2))
+# Calculates the sphere volume
+def sphere_volume(r):
+    return ((4/3) * pi * (r**3))
 
-# Calculates the square area
-def square_area(a):
-    return (a**2)
+# Calculates the cube volume
+def cube_volume(a):
+    return (a**3)
 
-# Calculates the rectangle area
-def rectangle_area(l, w):
-    return (l * w)
+# Calculates the rectangular_prism volume
+def rectangular_prism_volume(l, w, h):
+    return (l * w * h)
 
-# Calculates the parallelogram area
-def parallelogram_area(b, h):
-    return (b * h)
+# Calculates the pyramid volume
+def pyramid_volume(l, w, h):
+    return ((l*w*h)/3)
 
-# Calculates the trapezoid area
-def trapezoid_area(a, b, h):
-    return (((a + b)/2) * h)
+# Calculates the cylinder volume
+def cylinder_volume(r, h):
+    return (pi * (r**2) * h)
 
-# A Dictionary mapping shape names to their corresponding area functions
+# A Dictionary mapping shape names to their corresponding volume functions
 shapes = {
-    'triangle': triangle_area,
-    'circle': circle_area,
-    'square': square_area,
-    'rectangle': rectangle_area,
-    'parallelogram': parallelogram_area,
-    'trapezoid': trapezoid_area
+    'cone': cone_volume,
+    'sphere': sphere_volume,
+    'cube': cube_volume,
+    'rectangular prism': rectangular_prism_volume,
+    'pyramid': pyramid_volume,
+    'cylinder': cylinder_volume
 }
 
 # Sets running to True
@@ -43,11 +43,11 @@ if __name__ == '__main__':
     while isRunning:
         sides = []
         # Asks the shape to be calcuated
-        shape = input("Which shape would you like to calculate the area of? \n ['triangle', 'circle', 'square', 'rectangle', 'parallelogram', 'trapezoid'] : ")
+        shape = input("Which shape would you like to calculate the volume of? \n ['cone', 'sphere', 'cube', 'rectangular_prism', 'pyramid', 'cylinder'] : ")
 
         # Checks if input is in the Shapes dictionary and if it isn't runs this code
         if shape not in shapes:
-            print(f"Cannot compute area of shape: {shape}")
+            print(f"Cannot compute volume of shape: {shape}")
 
         # If it is in the dictionary then runs
         else:
@@ -63,44 +63,44 @@ if __name__ == '__main__':
             # list(...)
             # Finally, this converts the map objects into a list.
             
-            # Runs if input is a triangle
-            if shape.lower() == 'triangle':
+            # Runs if input is a cone
+            if shape.lower() == 'cone':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the base and height of the triangle, separated by a space: ").split()))
+                sides = list(map(float, input("Please enter the radius and height of the cone, separated by a space: ").split()))
 
-            # Runs if input is a circle
-            elif shape.lower() == 'circle':
+            # Runs if input is a sphere
+            elif shape.lower() == 'sphere':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the radius of the circle: ").split()))
+                sides = [float(input("Please enter the radius of the sphere: "))]
 
-            # Runs if input is a square
-            elif shape.lower() == 'square':
+            # Runs if input is a cube
+            elif shape.lower() == 'cube':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the length of one side of the square: ").split()))
+                sides = [float(input("Please enter the length of one side of the cube: "))]
 
-            # Runs if input is a rectangle
-            elif shape.lower() == 'rectangle':
+            # Runs if input is a rectangular_prism
+            elif shape.lower() == 'rectangular prism':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the length and width of the rectangle, separated by a space: ").split()))
+                sides = list(map(float, input("Please enter the length, width, and height of the rectangular prism, separated by a space: ").split()))
 
-            # Runs if input is a parallelogram
-            elif shape.lower() == 'parallelogram':
+            # Runs if input is a pyramid
+            elif shape.lower() == 'pyramid':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the base and height of the parallelogram, separated by a space: ").split()))
+                sides = list(map(float, input("Please enter the length, width, and height of the pyramid, separated by a space: ").split()))
 
-            # Runs if input is a trapezoid
-            elif shape.lower() == 'trapezoid':
+            # Runs if input is a cylinder
+            elif shape.lower() == 'cylinder':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
-                sides = list(map(float, input("Please enter the lengths of the two bases and the height of the trapezoid, separated by spaces: ").split()))
+                sides = list(map(float, input("Please enter the radius and height of the cylinder, separated by a space: ").split()))
 
             # After storing the sides or radius
-            # Tries to print the area of the shape
+            # Tries to print the volume of the shape
             try:
                 # Check if all inputs are positive
                 if any(side <= 0 for side in sides):
                     print("Invalid input. Side lengths and radii must be positive.")
                 else:
-                    print(f"The area is {shapes[shape](*sides)}.")
+                    print(f"The volume is {shapes[shape](*sides)}.")
             
             # Checks for an error and prints
             except ValueError:
