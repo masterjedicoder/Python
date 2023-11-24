@@ -2564,6 +2564,15 @@
         "documentation": {}
     },
     {
+        "label": "update",
+        "kind": 2,
+        "importPath": "School.Projects.Games.Solitaire.main",
+        "description": "School.Projects.Games.Solitaire.main",
+        "peekOfCode": "def update(deck):\n    place_deck(deck)\n# Function to ask the user for input\ndef ask_user():\n    try:\n        print(\"\"\"\nWhat do you want to do?\nD: Draw Card\nF: Move Card from Draw to Foundation\nP: Move Card from Draw to Tableux",
+        "detail": "School.Projects.Games.Solitaire.main",
+        "documentation": {}
+    },
+    {
         "label": "ask_user",
         "kind": 2,
         "importPath": "School.Projects.Games.Solitaire.main",
@@ -2577,7 +2586,7 @@
         "kind": 2,
         "importPath": "School.Projects.Games.Solitaire.main",
         "description": "School.Projects.Games.Solitaire.main",
-        "peekOfCode": "def main():\n    try:\n        draw_pile = []  # Initialize draw pile as an empty list\n        deck = get_shuffle_deck()  # Get a shuffled deck of cards\n        place_deck(deck)\n        user_input = ask_user()\n        get_input(user_input, draw_pile, deck)\n    except Exception as e:\n        print(f\"An error occurred: {e}\")\n# Run the main function",
+        "peekOfCode": "def main():\n    try:\n        draw_pile = []  # Initialize draw pile as an empty list\n        deck = get_shuffle_deck()  # Get a shuffled deck of cards\n        place_deck(deck)\n        while True:\n            update(deck)\n            user_input = ask_user() # Ask the user \n            get_input(user_input, draw_pile, deck)\n    except Exception as e:",
         "detail": "School.Projects.Games.Solitaire.main",
         "documentation": {}
     },

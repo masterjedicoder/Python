@@ -41,6 +41,7 @@ isRunning = True
 if __name__ == '__main__':
     # While running is true the code runs
     while isRunning:
+        sides = []
         # Asks the shape to be calcuated
         shape = input("Which shape would you like to calculate the perimeter of? \n ['triangle', 'circle', 'square', 'rectangle', 'parallelogram', 'trapezoid'] : ")
 
@@ -92,10 +93,6 @@ if __name__ == '__main__':
                 # Asks an input, stores as a list and a float, splits it by the space and maps it to a list
                 sides = list(map(float, input("Enter the lengths separated by spaces (4): ").split()))
 
-            # It will never reach here
-            else:
-                None
-
             # After storing the sides or radius
             # Tries to print the perimeter of the shape
             try:
@@ -120,5 +117,3 @@ if __name__ == '__main__':
             print("Thank You for Trying")
             isRunning = False
         # If yes or anything else then continues the program
-        else:
-            None

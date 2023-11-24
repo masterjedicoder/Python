@@ -109,6 +109,9 @@ def place_deck(deck):
     except Exception as e:
         print(f"An error occurred: {e}")
 
+def update(deck):
+    place_deck(deck)
+
 # Function to ask the user for input
 def ask_user():
     try:
@@ -136,8 +139,10 @@ def main():
         deck = get_shuffle_deck()  # Get a shuffled deck of cards
 
         place_deck(deck)
-        user_input = ask_user()
-        get_input(user_input, draw_pile, deck)
+        while True:
+            update(deck)
+            user_input = ask_user() # Ask the user 
+            get_input(user_input, draw_pile, deck)
     except Exception as e:
         print(f"An error occurred: {e}")
 
