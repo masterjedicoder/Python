@@ -4374,7 +4374,61 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player",
+        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player\ndef reset_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            board[i][j] = ' '\n# Code for style\ndef bold(text):\n    result = ''",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "reset_board",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def reset_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            board[i][j] = ' '\n# Code for style\ndef bold(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D400 + ord(c) - ord('A'))",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "bold",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def bold(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D400 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D434 + ord(c) - ord('a'))\n        else:\n            result += c\n    return result",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "strike",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def strike(text):\n    result = ''\n    for c in text:\n        result = result + c + '\\u0336'\n    return result\ndef italic(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D434 + ord(c) - ord('A'))",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "italic",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def italic(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D434 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D468 + ord(c) - ord('a'))\n        else:\n            result += c\n    return result",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "underline",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def underline(text):\n    result = ''\n    for c in text:\n        result = result + c + '\\u0332'\n    return result\ndef bubble_text(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D538 + ord(c) - ord('A'))",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "bubble_text",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "def bubble_text(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D538 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D552 + ord(c) - ord('a'))\n        elif '0' <= c <= '9':\n            result += chr(0x1D7D8 + ord(c) - ord('0'))\n        else:",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4385,6 +4439,15 @@
         "description": "School.Projects.Tic Tac Toe.board",
         "peekOfCode": "board = [\n    [' ', ' ', ' '],\n    [' ', ' ', ' '],\n    [' ', ' ', ' ']\n]\ndef place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:",
         "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "setup",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def setup():\n    \"\"\"This function sets up the game.\"\"\"\n    print(bold(\"Welcome to Tic-Tac-Toe!\").center(62))\n    print(italic(\"Here are the rules:\"))\n    print((\"1.\"), \"The game is played on a grid that's 3 squares by 3 squares.\")\n    print((\"2.\"), \"You are X, and the computer is O. Players take turns putting their marks in empty squares.\")\n    print((\"3.\"), \"The first player to get 3 of their marks in a row (up, down, across, or diagonally) is the winner.\")\n    print((\"4.\"), \"When all 9 squares are full, the game is over.\")\n    print(bubble_text(\"This game includes an AI opponent that uses advanced algorithms to make its moves. Good luck!\").center(62))\ndef printl():",
+        "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     },
     {
@@ -4437,7 +4500,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.main",
         "description": "School.Projects.Tic Tac Toe.main",
-        "peekOfCode": "def comp_goes():\n    available_moves = [move for move in moves if board[moves[move]['place'][0]][moves[move]['place'][1]] == ' ']\n    if available_moves:\n        return random.choice(available_moves)\n    else:\n        return None\ndef comp_place(choice):\n    if choice:\n        row, col = moves[choice]['place']\n        if board[row][col] == ' ':",
+        "peekOfCode": "def comp_goes():\n    best_score = float('-inf')\n    best_move = None\n    for move in moves:\n        row, col = moves[move]['place']\n        if board[row][col] == ' ':\n            board[row][col] = 'O'\n            score = minimax(board, 0, False)\n            board[row][col] = ' '  # undo move\n            if score > best_score:",
         "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     },
@@ -4455,7 +4518,25 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.main",
         "description": "School.Projects.Tic Tac Toe.main",
-        "peekOfCode": "def if_board_full():\n    for row in board:\n        if ' ' in row:\n            return False\n    return True\ndef main():\n    while True:\n        setup_board()\n        while True:\n            # User's turn",
+        "peekOfCode": "def if_board_full():\n    for row in board:\n        if ' ' in row:\n            return False\n    return True\ndef check_win(board, player):\n    win_positions = [[(0, 0), (0, 1), (0, 2)],[(1, 0), (1, 1), (1, 2)], [(2, 0), (2, 1), (2, 2)], # Horizontal\n                     [(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 1), (2, 1)], [(0, 2), (1, 2), (2, 2)], # Vertical\n                     [(0, 0), (1, 1), (2, 2)], [(0, 2), (1, 1), (2, 0)]] # Diagonal\n    for positions in win_positions:",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "check_win",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def check_win(board, player):\n    win_positions = [[(0, 0), (0, 1), (0, 2)],[(1, 0), (1, 1), (1, 2)], [(2, 0), (2, 1), (2, 2)], # Horizontal\n                     [(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 1), (2, 1)], [(0, 2), (1, 2), (2, 2)], # Vertical\n                     [(0, 0), (1, 1), (2, 2)], [(0, 2), (1, 1), (2, 0)]] # Diagonal\n    for positions in win_positions:\n        if all(board[x][y] == player for x, y in positions):\n            return True\n    return False\ndef minimax(board, depth, is_maximizing):\n    # First, check if the game has ended and return the score",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "minimax",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def minimax(board, depth, is_maximizing):\n    # First, check if the game has ended and return the score\n    if check_win(board, 'O'):  # if the computer has won\n        return 1\n    if check_win(board, 'X'):  # if the user has won\n        return -1\n    if ' ' not in [j for i in board for j in i]:  # if it's a tie\n        return 0\n    # If the game is not over, we need to consider future moves\n    if is_maximizing:  # if it's the computer's turn",
         "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     },
@@ -4464,7 +4545,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.main",
         "description": "School.Projects.Tic Tac Toe.main",
-        "peekOfCode": "def main():\n    while True:\n        setup_board()\n        while True:\n            # User's turn\n            choice = user_goes()\n            user_place(choice)\n            setup_board()\n            if if_board_full():\n                print(\"The board is full. The game is a tie.\")",
+        "peekOfCode": "def main():\n    player_wins = 0\n    computer_wins = 0\n    setup()\n    while True:\n        reset_board()\n        setup_board()\n        while True:\n            # User's turn\n            choice = user_goes()",
         "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     },
