@@ -267,6 +267,14 @@
         "documentation": {}
     },
     {
+        "label": "*",
+        "importPath": "board",
+        "description": "board",
+        "isExtraImport": true,
+        "detail": "board",
+        "documentation": {}
+    },
+    {
         "label": "code",
         "kind": 5,
         "importPath": "Miscellaneous.Exec.main",
@@ -4357,7 +4365,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:\n            print('\\n' + '-'*10)\n    print()\ndef update_board(row, col, player):\n    if board[row][col] == 'E':\n        board[row][col] = player",
+        "peekOfCode": "def place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:\n            print('\\n' + '-'*10)\n    print()\ndef update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4366,7 +4374,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == 'E':\n        board[row][col] = player\nplace_board()\nprint()\nupdate_board(0, 0, 'X')\nprint()\nplace_board()",
+        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4375,8 +4383,17 @@
         "kind": 5,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "board = [\n    ['E', 'E', 'E'],\n    ['E', 'E', 'E'],\n    ['E', 'E', 'E']\n]\ndef place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:",
+        "peekOfCode": "board = [\n    [' ', ' ', ' '],\n    [' ', ' ', ' '],\n    [' ', ' ', ' ']\n]\ndef place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:",
         "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "print_l",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def print_l():\n    print()\n    print(\"------------------------------\")\n    print()\nplace_board()\nprint()\nupdate_board(0, 0, 'X')\nprint()\nplace_board()",
+        "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     }
 ]

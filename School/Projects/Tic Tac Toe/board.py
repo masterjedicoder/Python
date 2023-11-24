@@ -1,7 +1,7 @@
 board = [
-    ['E', 'E', 'E'],
-    ['E', 'E', 'E'],
-    ['E', 'E', 'E']
+    [' ', ' ', ' '],
+    [' ', ' ', ' '],
+    [' ', ' ', ' ']
 ]
 
 def place_board():
@@ -13,11 +13,5 @@ def place_board():
     print()
 
 def update_board(row, col, player):
-    if board[row][col] == 'E':
+    if board[row][col] == ' ':
         board[row][col] = player
-
-place_board()
-print()
-update_board(0, 0, 'X')
-print()
-place_board()
