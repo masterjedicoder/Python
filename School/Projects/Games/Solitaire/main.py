@@ -1,6 +1,8 @@
 # ─── Import ───────────────────────────────────────────────────────────────────
-import random, pydeck
+import random
 from functools import partial
+
+import pydeck
 
 # ─── User Input Stuff ─────────────────────────────────────────────────────────
 
