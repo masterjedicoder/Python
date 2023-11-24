@@ -2962,7 +2962,7 @@
         "kind": 5,
         "importPath": "School.Projects.Games.Solitaire.main",
         "description": "School.Projects.Games.Solitaire.main",
-        "peekOfCode": "\t\tuser_input = str(input(\"\")).lower()\n\t\treturn user_input\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# Main function\ndef main():\n\ttry:\n\t\tdraw_pile = []  # Initialize draw pile as an empty list\n\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)",
+        "peekOfCode": "\t\tuser_input = str(input(\"\")).lower()\n\t\treturn user_input\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# ─── Main Function ────────────────────────────────────────────────────────────\ndef main():\n\ttry:\n\t\tdraw_pile = []  # Initialize draw pile as an empty list\n\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)",
         "detail": "School.Projects.Games.Solitaire.main",
         "documentation": {}
     },
@@ -2971,7 +2971,7 @@
         "kind": 5,
         "importPath": "School.Projects.Games.Solitaire.main",
         "description": "School.Projects.Games.Solitaire.main",
-        "peekOfCode": "\t\tdraw_pile = []  # Initialize draw pile as an empty list\n\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)\n\t\twhile True:\n\t\t\tupdate(deck)\n\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# Run the main function",
+        "peekOfCode": "\t\tdraw_pile = []  # Initialize draw pile as an empty list\n\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)\n\t\twhile True:\n\t\t\tupdate(deck)\n\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# ─── Run The Main Function ────────────────────────────────────────────────────",
         "detail": "School.Projects.Games.Solitaire.main",
         "documentation": {}
     },
@@ -2980,7 +2980,7 @@
         "kind": 5,
         "importPath": "School.Projects.Games.Solitaire.main",
         "description": "School.Projects.Games.Solitaire.main",
-        "peekOfCode": "\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)\n\t\twhile True:\n\t\t\tupdate(deck)\n\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# Run the main function\nif __name__ == \"__main__\":",
+        "peekOfCode": "\t\tdeck = get_shuffle_deck()  # Get a shuffled deck of cards\n\t\tplace_deck(deck)\n\t\twhile True:\n\t\t\tupdate(deck)\n\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# ─── Run The Main Function ────────────────────────────────────────────────────\nif __name__ == \"__main__\":",
         "detail": "School.Projects.Games.Solitaire.main",
         "documentation": {}
     },
@@ -2989,7 +2989,7 @@
         "kind": 5,
         "importPath": "School.Projects.Games.Solitaire.main",
         "description": "School.Projects.Games.Solitaire.main",
-        "peekOfCode": "\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# Run the main function\nif __name__ == \"__main__\":\n\tmain()",
+        "peekOfCode": "\t\t\tuser_input = ask_user() # Ask the user \n\t\t\tget_input(user_input, draw_pile, deck)\n\texcept Exception as e:\n\t\tprint(f\"An error occurred: {e}\")\n# ─── Run The Main Function ────────────────────────────────────────────────────\nif __name__ == \"__main__\":\n\tmain()",
         "detail": "School.Projects.Games.Solitaire.main",
         "documentation": {}
     },

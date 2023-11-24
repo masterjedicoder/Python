@@ -1,5 +1,8 @@
+# ─── Import ───────────────────────────────────────────────────────────────────
 import random, pydeck
 from functools import partial
+
+# ─── User Input Stuff ─────────────────────────────────────────────────────────
 
 # Function to draw a card from the deck
 def Draw_Card(draw_pile, deck):
@@ -78,6 +81,8 @@ def get_input(user_input, draw_pile, deck):
 	except Exception as e:
 		print(f"An error occurred: {e}")
 
+# ─── Deck Stuff ───────────────────────────────────────────────────────────────
+
 # Function to shuffle the deck
 def get_shuffle_deck():
 	try:
@@ -132,7 +137,8 @@ Enter a letter for what you want to do: """, end='')
 		print(f"An error occurred: {e}")
 
 
-# Main function
+# ─── Main Function ────────────────────────────────────────────────────────────
+
 def main():
 	try:
 		draw_pile = []  # Initialize draw pile as an empty list
@@ -146,6 +152,6 @@ def main():
 	except Exception as e:
 		print(f"An error occurred: {e}")
 
-# Run the main function
+# ─── Run The Main Function ────────────────────────────────────────────────────
 if __name__ == "__main__":
 	main()
