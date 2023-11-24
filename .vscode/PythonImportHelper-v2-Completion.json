@@ -4388,11 +4388,101 @@
         "documentation": {}
     },
     {
-        "label": "print_l",
+        "label": "printl",
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.main",
         "description": "School.Projects.Tic Tac Toe.main",
-        "peekOfCode": "def print_l():\n    print()\n    print(\"------------------------------\")\n    print()\nplace_board()\nprint()\nupdate_board(0, 0, 'X')\nprint()\nplace_board()",
+        "peekOfCode": "def printl():\n\tprint(\"\\n\")\n\tprint(\"============\")\n\tprint(\"\\n\")\n# update_board(0, 0, 'X')\ndef who_goes_first():\n\treturn random.choice(players)\ndef setup_board():\n\tprintl()\n\tplace_board()",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "who_goes_first",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def who_goes_first():\n\treturn random.choice(players)\ndef setup_board():\n\tprintl()\n\tplace_board()\n\tprintl()\ndef user_goes():\n    while True:\n        print(\"\"\"\nWhere would like to place it?",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "setup_board",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def setup_board():\n\tprintl()\n\tplace_board()\n\tprintl()\ndef user_goes():\n    while True:\n        print(\"\"\"\nWhere would like to place it?\nYour Options are:\ntl - top_left : tc - top_center : tr - top_right",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "user_goes",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def user_goes():\n    while True:\n        print(\"\"\"\nWhere would like to place it?\nYour Options are:\ntl - top_left : tc - top_center : tr - top_right\nml - middle_left : mc - middle_center : mr - middle_right\nbl - bottom_left : bc - bottom_center : br - bottom_right\n        \"\"\")\n        choice = input(\"Your choice? \").lower()",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "user_place",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def user_place(choice):\n    if choice in moves:\n        row, col = moves[choice]['place']\n        if board[row][col] == ' ':\n            update_board(row, col, 'X')\n        else:\n            print(\"This square is already full. Please try again.\")\n    else:\n        print(\"Invalid choice. Please try again.\")\ndef comp_goes():",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "comp_goes",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def comp_goes():\n    available_moves = [move for move in moves if board[moves[move]['place'][0]][moves[move]['place'][1]] == ' ']\n    if available_moves:\n        return random.choice(available_moves)\n    else:\n        return None\ndef comp_place(choice):\n    if choice:\n        row, col = moves[choice]['place']\n        if board[row][col] == ' ':",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "comp_place",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def comp_place(choice):\n    if choice:\n        row, col = moves[choice]['place']\n        if board[row][col] == ' ':\n            update_board(row, col, 'O')\n        else:\n            print(\"This square is already full. The computer will try again.\")\n            choice = comp_goes()\n            comp_place(choice)\ndef if_board_full():",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "if_board_full",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def if_board_full():\n    for row in board:\n        if ' ' in row:\n            return False\n    return True\ndef main():\n    while True:\n        setup_board()\n        while True:\n            # User's turn",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "def main():\n    while True:\n        setup_board()\n        while True:\n            # User's turn\n            choice = user_goes()\n            user_place(choice)\n            setup_board()\n            if if_board_full():\n                print(\"The board is full. The game is a tie.\")",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "players",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "players = [\"user\", \"computer\"]\nmoves = {\n\t'tl': {'place': (0, 0), 'full_name': 'top_left'},\n\t'tc': {'place': (0, 1), 'full_name': 'top_center'},\n\t'tr': {'place': (0, 2), 'full_name': 'top_right'},\n\t'ml': {'place': (1, 0), 'full_name': 'middle_left'},\n\t'mc': {'place': (1, 1), 'full_name': 'middle_center'},\n\t'mr': {'place': (1, 2), 'full_name': 'middle_right'},\n\t'bl': {'place': (2, 0), 'full_name': 'bottom_left'},\n\t'bc': {'place': (2, 1), 'full_name': 'bottom_center'},",
+        "detail": "School.Projects.Tic Tac Toe.main",
+        "documentation": {}
+    },
+    {
+        "label": "moves",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.main",
+        "description": "School.Projects.Tic Tac Toe.main",
+        "peekOfCode": "moves = {\n\t'tl': {'place': (0, 0), 'full_name': 'top_left'},\n\t'tc': {'place': (0, 1), 'full_name': 'top_center'},\n\t'tr': {'place': (0, 2), 'full_name': 'top_right'},\n\t'ml': {'place': (1, 0), 'full_name': 'middle_left'},\n\t'mc': {'place': (1, 1), 'full_name': 'middle_center'},\n\t'mr': {'place': (1, 2), 'full_name': 'middle_right'},\n\t'bl': {'place': (2, 0), 'full_name': 'bottom_left'},\n\t'bc': {'place': (2, 1), 'full_name': 'bottom_center'},\n\t'br': {'place': (2, 2), 'full_name': 'bottom_right'}",
         "detail": "School.Projects.Tic Tac Toe.main",
         "documentation": {}
     }
