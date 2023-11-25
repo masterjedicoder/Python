@@ -4365,7 +4365,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:\n            print('\\n' + '-'*10)\n    print()\ndef update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player",
+        "peekOfCode": "def place_board():\n\tfor i in range(len(board)):\n\t\tfor j in range(len(board[i])):\n\t\t\tprint(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n\t\tif i < len(board) - 1:\n\t\t\tprint('\\n' + '-'*10)\n\tprint()\ndef update_board(row, col, player):\n\tif board[row][col] == ' ':\n\t\tboard[row][col] = player",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4374,7 +4374,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def update_board(row, col, player):\n    if board[row][col] == ' ':\n        board[row][col] = player\ndef reset_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            board[i][j] = ' '\n# Code for style\ndef bold(text):\n    result = ''",
+        "peekOfCode": "def update_board(row, col, player):\n\tif board[row][col] == ' ':\n\t\tboard[row][col] = player\ndef reset_board():\n\tfor i in range(len(board)):\n\t\tfor j in range(len(board[i])):\n\t\t\tboard[i][j] = ' '\n# Code for style\ndef bold(text):\n\tresult = ''",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4383,7 +4383,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def reset_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            board[i][j] = ' '\n# Code for style\ndef bold(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D400 + ord(c) - ord('A'))",
+        "peekOfCode": "def reset_board():\n\tfor i in range(len(board)):\n\t\tfor j in range(len(board[i])):\n\t\t\tboard[i][j] = ' '\n# Code for style\ndef bold(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D400 + ord(c) - ord('A'))",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4392,7 +4392,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def bold(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D400 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D434 + ord(c) - ord('a'))\n        else:\n            result += c\n    return result",
+        "peekOfCode": "def bold(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D400 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('a'))\n\t\telse:\n\t\t\tresult += c\n\treturn result",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4401,7 +4401,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def strike(text):\n    result = ''\n    for c in text:\n        result = result + c + '\\u0336'\n    return result\ndef italic(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D434 + ord(c) - ord('A'))",
+        "peekOfCode": "def strike(text):\n\tresult = ''\n\tfor c in text:\n\t\tresult = result + c + '\\u0336'\n\treturn result\ndef italic(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('A'))",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4410,7 +4410,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def italic(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D434 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D468 + ord(c) - ord('a'))\n        else:\n            result += c\n    return result",
+        "peekOfCode": "def italic(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D468 + ord(c) - ord('a'))\n\t\telse:\n\t\t\tresult += c\n\treturn result",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4419,7 +4419,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def underline(text):\n    result = ''\n    for c in text:\n        result = result + c + '\\u0332'\n    return result\ndef bubble_text(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D538 + ord(c) - ord('A'))",
+        "peekOfCode": "def underline(text):\n\tresult = ''\n\tfor c in text:\n\t\tresult = result + c + '\\u0332'\n\treturn result\ndef bubble_text(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D538 + ord(c) - ord('A'))",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4428,7 +4428,7 @@
         "kind": 2,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "def bubble_text(text):\n    result = ''\n    for c in text:\n        if 'A' <= c <= 'Z':\n            result += chr(0x1D538 + ord(c) - ord('A'))\n        elif 'a' <= c <= 'z':\n            result += chr(0x1D552 + ord(c) - ord('a'))\n        elif '0' <= c <= '9':\n            result += chr(0x1D7D8 + ord(c) - ord('0'))\n        else:",
+        "peekOfCode": "def bubble_text(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D538 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D552 + ord(c) - ord('a'))\n\t\telif '0' <= c <= '9':\n\t\t\tresult += chr(0x1D7D8 + ord(c) - ord('0'))\n\t\telse:",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
@@ -4437,7 +4437,88 @@
         "kind": 5,
         "importPath": "School.Projects.Tic Tac Toe.board",
         "description": "School.Projects.Tic Tac Toe.board",
-        "peekOfCode": "board = [\n    [' ', ' ', ' '],\n    [' ', ' ', ' '],\n    [' ', ' ', ' ']\n]\ndef place_board():\n    for i in range(len(board)):\n        for j in range(len(board[i])):\n            print(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n        if i < len(board) - 1:",
+        "peekOfCode": "board = [\n\t[' ', ' ', ' '],\n\t[' ', ' ', ' '],\n\t[' ', ' ', ' ']\n]\ndef place_board():\n\tfor i in range(len(board)):\n\t\tfor j in range(len(board[i])):\n\t\t\tprint(board[i][j], end = ' | ' if j < len(board[i]) - 1 else '')\n\t\tif i < len(board) - 1:",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\t\tboard[row][col]",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\t\tboard[row][col] = player\ndef reset_board():\n\tfor i in range(len(board)):\n\t\tfor j in range(len(board[i])):\n\t\t\tboard[i][j] = ' '\n# Code for style\ndef bold(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\t\t\tboard[i][j]",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\t\t\tboard[i][j] = ' '\n# Code for style\ndef bold(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D400 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('a'))\n\t\telse:",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D400 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('a'))\n\t\telse:\n\t\t\tresult += c\n\treturn result\ndef strike(text):",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\tresult = ''\n\tfor c in text:\n\t\tresult = result + c + '\\u0336'\n\treturn result\ndef italic(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\t\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\t\tresult = result + c + '\\u0336'\n\treturn result\ndef italic(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D468 + ord(c) - ord('a'))\n\t\telse:",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D434 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D468 + ord(c) - ord('a'))\n\t\telse:\n\t\t\tresult += c\n\treturn result\ndef underline(text):",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\tresult = ''\n\tfor c in text:\n\t\tresult = result + c + '\\u0332'\n\treturn result\ndef bubble_text(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D538 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\t\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\t\tresult = result + c + '\\u0332'\n\treturn result\ndef bubble_text(text):\n\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D538 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D552 + ord(c) - ord('a'))\n\t\telif '0' <= c <= '9':",
+        "detail": "School.Projects.Tic Tac Toe.board",
+        "documentation": {}
+    },
+    {
+        "label": "\tresult",
+        "kind": 5,
+        "importPath": "School.Projects.Tic Tac Toe.board",
+        "description": "School.Projects.Tic Tac Toe.board",
+        "peekOfCode": "\tresult = ''\n\tfor c in text:\n\t\tif 'A' <= c <= 'Z':\n\t\t\tresult += chr(0x1D538 + ord(c) - ord('A'))\n\t\telif 'a' <= c <= 'z':\n\t\t\tresult += chr(0x1D552 + ord(c) - ord('a'))\n\t\telif '0' <= c <= '9':\n\t\t\tresult += chr(0x1D7D8 + ord(c) - ord('0'))\n\t\telse:\n\t\t\tresult += c",
         "detail": "School.Projects.Tic Tac Toe.board",
         "documentation": {}
     },
