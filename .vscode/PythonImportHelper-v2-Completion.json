@@ -2538,7 +2538,7 @@
         "kind": 2,
         "importPath": "School.Projects.Currency Converter.main",
         "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "def convert_currency():\n\tpass\nif __name__ == \"__main__\":\n\tconvert_currency()",
+        "peekOfCode": "def convert_currency():\n\tprint(f\"Exchangeable currency: {', '.join(exchange_rates.keys()).upper()}\")\n\tprint()\nif __name__ == \"__main__\":\n\tconvert_currency()",
         "detail": "School.Projects.Currency Converter.main",
         "documentation": {}
     },

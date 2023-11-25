@@ -11,7 +11,8 @@ exchange_rates = {
 }
 
 def convert_currency():
-	pass
+	print(f"Exchangeable currency: {', '.join(exchange_rates.keys()).upper()}")
+	print()
 
 
 if __name__ == "__main__":
