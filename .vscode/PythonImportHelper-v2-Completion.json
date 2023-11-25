@@ -2534,47 +2534,20 @@
         "documentation": {}
     },
     {
-        "label": "exchanged",
+        "label": "convert_currency",
         "kind": 2,
         "importPath": "School.Projects.Currency Converter.main",
         "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "def exchanged(amt, cur, tar):\n    amt = amot\n    cur = current\n    tar = target\nprint(amot, current, \"is\", exchanged, target)",
+        "peekOfCode": "def convert_currency():\n\tpass\nif __name__ == \"__main__\":\n\tconvert_currency()",
         "detail": "School.Projects.Currency Converter.main",
         "documentation": {}
     },
     {
-        "label": "current",
+        "label": "exchange_rates",
         "kind": 5,
         "importPath": "School.Projects.Currency Converter.main",
         "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "current = str(input(\"Enter the current currency: \"))\ntarget = str(input(\"Enter the target currency: \"))\namot = input(\"Enter the amount of money: \")\nex = ''\ndef exchanged(amt, cur, tar):\n    amt = amot\n    cur = current\n    tar = target\nprint(amot, current, \"is\", exchanged, target)",
-        "detail": "School.Projects.Currency Converter.main",
-        "documentation": {}
-    },
-    {
-        "label": "target",
-        "kind": 5,
-        "importPath": "School.Projects.Currency Converter.main",
-        "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "target = str(input(\"Enter the target currency: \"))\namot = input(\"Enter the amount of money: \")\nex = ''\ndef exchanged(amt, cur, tar):\n    amt = amot\n    cur = current\n    tar = target\nprint(amot, current, \"is\", exchanged, target)",
-        "detail": "School.Projects.Currency Converter.main",
-        "documentation": {}
-    },
-    {
-        "label": "amot",
-        "kind": 5,
-        "importPath": "School.Projects.Currency Converter.main",
-        "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "amot = input(\"Enter the amount of money: \")\nex = ''\ndef exchanged(amt, cur, tar):\n    amt = amot\n    cur = current\n    tar = target\nprint(amot, current, \"is\", exchanged, target)",
-        "detail": "School.Projects.Currency Converter.main",
-        "documentation": {}
-    },
-    {
-        "label": "ex",
-        "kind": 5,
-        "importPath": "School.Projects.Currency Converter.main",
-        "description": "School.Projects.Currency Converter.main",
-        "peekOfCode": "ex = ''\ndef exchanged(amt, cur, tar):\n    amt = amot\n    cur = current\n    tar = target\nprint(amot, current, \"is\", exchanged, target)",
+        "peekOfCode": "exchange_rates = {\n\t'usd': 1,\n\t'eur': 0.81,\n\t'cad': 1.29,\n\t'inr': 65.2,\n\t'jpy': 105.75,\n\t'vnd': 22750,\n\t'krw': 1079.43,\n\t'btc': 0.000088\n}",
         "detail": "School.Projects.Currency Converter.main",
         "documentation": {}
     },

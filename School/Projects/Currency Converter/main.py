@@ -1,14 +1,18 @@
-print("Exchangeable currency: usd, eur, cad, inr, jpy, vnd, krw, btc")
+# Define the exchange rates
+exchange_rates = {
+	'usd': 1,
+	'eur': 0.81,
+	'cad': 1.29,
+	'inr': 65.2,
+	'jpy': 105.75,
+	'vnd': 22750,
+	'krw': 1079.43,
+	'btc': 0.000088
+}
 
-current = str(input("Enter the current currency: "))
-target = str(input("Enter the target currency: "))
-amot = input("Enter the amount of money: ")
-ex = ''
+def convert_currency():
+	pass
 
-def exchanged(amt, cur, tar):
-    amt = amot
-    cur = current
-    tar = target
-    
 
-print(amot, current, "is", exchanged, target)
+if __name__ == "__main__":
+	convert_currency()
