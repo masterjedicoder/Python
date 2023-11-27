@@ -1,14 +1,30 @@
 # Define the exchange rates
 exchange_rates = {
 	'usd': 1,
-	'eur': 0.81,
-	'cad': 1.29,
-	'inr': 65.2,
-	'jpy': 105.75,
-	'vnd': 22750,
-	'krw': 1079.43,
-	'btc': 0.000088
+	'eur': 0.91,  
+	'cad': 1.36,  
+	'inr': 83.34,  
+	'jpy': 149.44,  
+	'vnd': 24260,  
+	'krw': 1302.97,  
+	'btc': 0.000026,  
+	'cny': 7.15,  
+	'gbp': 0.79,  
+	'aud': 1.52,  
+	'brl': 4.90,  
+	'zar': 18.82,  
+	'mxn': 17.10,  
+	'nzd': 1.65,  
+	'sgd': 1.34,  
+	'thb': 35.29,  
+	'myr': 4.68,  
+	'idr': 15560.00,  
+	'twd': 31.66,  
+	'hkd': 7.79,  
+	'rub': 89.30,  
+	'php': 55.42  
 }
+
 
 def getSetup():
     print("""
