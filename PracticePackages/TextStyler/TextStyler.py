@@ -232,6 +232,21 @@ class TextStyler:
         result = ' '.join(word[0] + ''.join(random.sample(word[1:-1], len(word) - 2)) + word[-1] if len(word) > 2 else word for word in words)
         return result
 
+    def alternating_case(self):
+        return ''.join(c.upper() if i % 2 == 0 else c.lower() for i, c in enumerate(self.text))
+
+    def title_case(self):
+        return self.text.title()
+
+    def camel_case(self):
+        return ''.join(word.capitalize() for word in self.text.split())
+
+    def snake_case(self):
+        return '_'.join(word.lower() for word in self.text.split())
+
+    def kebab_case(self):
+        return '-'.join(word.lower() for word in self.text.split())
+
     
 
     

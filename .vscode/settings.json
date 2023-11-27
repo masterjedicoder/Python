@@ -3,6 +3,8 @@
     "python.analysis.autoImportCompletions": true,
     "python.analysis.typeCheckingMode": "basic",
     "cSpell.words": [
+        "boxlayout",
+        "kivy",
         "printl",
         "Tableux"
     ]
