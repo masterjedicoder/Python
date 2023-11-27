@@ -12,7 +12,6 @@ yd = yt.streams.get_highest_resolution()
 
 yd.download('/Users/avyukt/Desktop/Python/Projects/Automation/ytDownload/Downloaded_YouTube_Vids')
 """
-# Imports
 from pytube import YouTube
 from moviepy.editor import AudioFileClip
 import os
