@@ -2,6 +2,9 @@
     "materialkv.pythonFile": "main.py",
     "python.analysis.autoImportCompletions": true,
     "python.analysis.typeCheckingMode": "basic",
+    // Doki ----------------------------------------------------------------
+    "doki.statusbar.name": "The Disastrous Life of Saiki K.",
+    // End Doki ------------------------------------------------------------
     "cSpell.words": [
         "boxlayout",
         "kivy",
