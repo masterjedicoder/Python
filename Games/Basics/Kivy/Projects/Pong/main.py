@@ -2,7 +2,18 @@ import kivy
 from kivy.app import App
 from kivy.uix.widget import Widget
 from kivy.config import Config
+from kivy.properties import NumericProperty
+from kivy.vector import Vector
 import random
+
+class PongBall(Widget):
+    velocity_x = NumericProperty(0)
+    velocity_y = NumericProperty(0)
+    velocity = ReferenceListProperty(velocity_x, velocity_y)
+
+    # Latest Position = Current Velocity + Current Position
+    def move(self):
+        self.pos = Vector(*self.velocity) + sef.pos
 
 class PongGame(Widget):
     pass
