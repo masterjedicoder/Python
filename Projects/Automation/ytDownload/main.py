@@ -36,13 +36,13 @@ filename = yd.download(download_path)
 audio = AudioFileClip(filename)
 mp3_filename = os.path.join(download_path, yt.title + ".mp3")
 audio.write_audiofile(mp3_filename)"""
-
 from pytube import YouTube
 from moviepy.editor import AudioFileClip
 import os
 import sys
 import time
 import ssl
+import re
 
 if len(sys.argv) > 1:
     link = sys.argv[1]
@@ -69,8 +69,13 @@ for attempt in range(max_attempts):
             continue
         else:
             raise
+    except BrokenPipeError:
+        print("Broken pipe error occurred. Retrying...")
+        continue
 
 # Convert mp4 audio to mp3
 audio = AudioFileClip(filename)
-mp3_filename = os.path.join(download_path, yt.title + ".mp3")
+# Remove special characters from title
+safe_title = re.sub('[^A-Za-z0-9]+', '_', yt.title)
+mp3_filename = os.path.join(download_path, safe_title + ".mp3")
 audio.write_audiofile(mp3_filename)
