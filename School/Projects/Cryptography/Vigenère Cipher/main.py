@@ -4,6 +4,16 @@ class VigenereCipher():
         self.alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
     def vigenere_cipher(self, string, key, mode):
+        """This function encodes or decodes using vigenere cipher
+
+        Args:
+            string (message): The message the user wants to cipher or decipher
+            key (shift): the shifts to be used for encoding or decoding the message
+            mode (encode/decode): encodes or decodes the message
+
+        Returns:
+            result: Return the result
+        """
         # Initialize the result string
         result = "" 
 
