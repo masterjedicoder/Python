@@ -9,6 +9,8 @@
         "boxlayout",
         "kivy",
         "printl",
-        "Tableux"
+        "Tableux",
+        "Vigenere",
+        "Vigenère"
     ]
 }
