@@ -1,8 +1,20 @@
 class TextStyler:
+    """Class That styles text
+    """
     def __init__(self, text):
+        """Initializes the text
+
+        Args:
+            text (str): The text that the user wants to style
+        """
         self.text = text
 
     def bold(self):
+        """Bolds the text
+
+        Returns:
+            result: Returns the result of the bold
+        """
         result = ''
         for c in self.text:
             if 'A' <= c <= 'Z':
