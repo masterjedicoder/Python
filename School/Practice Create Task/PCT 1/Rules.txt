@@ -7,6 +7,7 @@ Rules
 The only library you may use in completing this project is the random library for rolling the dice. You must write the algorithms for the three functions.
 You may add more parameters as necessary to the functions you define.
 You must define the functions listed below so that they operate as described.
+
 Requirements
 Define the roll_dice(num_rolls, num_dice) function.
 num_rolls and num_dice are integers.
