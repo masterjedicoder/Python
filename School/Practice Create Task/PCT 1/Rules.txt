@@ -1,0 +1,38 @@
+APCSP: Python Practice Create Task - Part 1
+
+In the Python3 Editor app, create a dice simulation program that meets the requirements listed below following the rules given. 
+This project is going to be used for your practice create task and is designed so you will have some code that can be used to meet each of the requirements. You cannot use this project for your actual create task.
+
+Rules
+The only library you may use in completing this project is the random library for rolling the dice. You must write the algorithms for the three functions.
+You may add more parameters as necessary to the functions you define.
+You must define the functions listed below so that they operate as described.
+Requirements
+Define the roll_dice(num_rolls, num_dice) function.
+num_rolls and num_dice are integers.
+If num_dice is 0, then this function will return an empty list.
+Otherwise, this function will roll num_dice dice (randomly choosing a number 1-6) num_rolls times and store the sum of each roll into a list. Then it should return the list of sums.
+Define the mean(lst) function.
+This function will calculate the mean (average) of all the values in the list and return this value.
+Define the median(lst) function.
+This function will calculate the median value of all the values in the list and return this value.
+If the list has an odd number of values, it will be the middle element.
+If the list has an even number of values, find the two middle values and calculate the average.
+Hint: Make sure you sort the list first.
+Define the mode(lst) function.
+This function will find and return at least one mode from the values in the list. This is the number that occurs the most often in the list.
+Define the dice_sim(num_rolls, num_dice) function.
+In this function, generate the roll sums for num_dice 6-sided dice rolled num_rolls times using the roll_dice function you previously defined.
+If the list that is returned is empty, then print out that no dice were rolled and end the function.
+Otherwise, print out the following information:
+How many dice were rolled and how many times they were rolled
+The smallest possible sum
+How largest possible sum
+The mean (average) of the list of roll sums
+The median of the list of roll sums
+The mode of the list of roll sums
+Ask the user to enter the number of simulations they wish to run.
+If the number of simulations is greater than 0, then run that many simulations.
+Before each simulation, print out a line stating what number simulation it is up to.
+Ask the user to enter the number of rolls they want for the current simulation.
+The first simulation should have 0 dice, the second should have 1 die, the third should have 2. The last simulation should have num_sims - 1 dice. Use your dice_sim function to run these simulations.
