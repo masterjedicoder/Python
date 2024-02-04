@@ -4,14 +4,13 @@ class CrowdSourcing:
     def __init__(self):
         self.isRunning = True
         self.one_name = False
+        self.isTaken = False
 
 
     def intro(self):
         print("This program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
         print("☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆")
         print("Please answer the following questions as truthfully as possible\n\n")
-        full_name = self.name()
-        self.repeated_form(full_name)
         
 
     # Returns the Full Name of the User
@@ -102,13 +101,34 @@ class CrowdSourcing:
             f_contents = f.read()
 
             if name.title() in f_contents:
-                print(f"I'm Sorry {name}, but It seems like you have already taken this survey!/nYou can't take it again/nIf you think this is an error/nThen Please see the Owner/nFor Help.")
+                print(f"I'm Sorry {name.title()}, but It seems like you have already taken this survey!\nYou can't take it again\nIf you think this is an error\nThen Please see the Owner\nFor Help.")
+                self.isTaken = True
             else:
-                print(f"Hello, {name} It's seems like it is your first time taking this survey! Hello!")
+                print(f"\nHello, {name.title()} It's seems like it is your first time taking this survey! Hello!\n")
+                self.isTaken = False
 
+    def append_name(self, name):
+        with open('/Users/avyukt/Desktop/Python/School/Projects/Crowd-Sourcing/names.txt', 'a') as f:
+            f.write(name.title() + '/n')
 
     def main(self):
         self.intro()
+
+        full_name = self.name()
+        if isinstance(full_name, list):
+            full_name_joined = " ".join(full_name)
+        else:
+            full_name_joined = full_name
+        
+        print(full_name)
+        print(full_name_joined)
+
+        self.repeated_form(full_name_joined)
+
+        if self.isTaken:
+            quit()
+        elif not(self.isTaken):
+            self.append_name(full_name_joined)
 
 
 if __name__ == "__main__":
