@@ -102,9 +102,9 @@ class CrowdSourcing:
             f_contents = f.read()
 
             if name.title() in f_contents:
-                print(f"I'm Sorry, but It seems like you have already taken this survey!/nYOu can't take it again/nIf you think this is an error/nThen Please see the Owner/nFor Help.")
+                print(f"I'm Sorry {name}, but It seems like you have already taken this survey!/nYou can't take it again/nIf you think this is an error/nThen Please see the Owner/nFor Help.")
             else:
-                print(f"The name '{name}' does not exist in the file.")
+                print(f"Hello, {name} It's seems like it is your first time taking this survey! Hello!")
 
 
     def main(self):
