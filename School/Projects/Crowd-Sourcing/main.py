@@ -6,6 +6,10 @@ class CrowdSourcing:
         self.one_name = False
         self.isTaken = False
 
+        self.dot_delay = 1
+
+        self.names_txt = "names.txt"
+
 
     def intro(self):
         print("This program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
@@ -15,6 +19,11 @@ class CrowdSourcing:
 
     # Returns the Full Name of the User
     def name(self):
+        """
+        The function prompts the user to enter their full name, handles different cases (such as one name
+        or multiple names), and returns the user's name.
+        :return: the full name of the user.
+        """
         while self.isRunning:  # The loop will continue as long as isRunning is True
             try:
                 # If the user doesn't have one name
@@ -22,8 +31,13 @@ class CrowdSourcing:
                     # Ask for the user's full name
                     name = input("Please enter your full name: ").strip().split(" ")
                 
+                    # De-bug Mode
+                    if "debug" in name:
+                        print("Debug Mode is on.\nYou can delete any names from the next list of names:\n")
+                        self.debug()
+
                     # If the user entered one name
-                    if len(name) == 1:
+                    elif len(name) == 1:
                         # Keep asking until a full name is provided or it's confirmed that the user has only one name
                         print("I'm sorry but, Please enter your full name!")
                         one = input("If you only have one name then please enter [yes|no]: ").lower()
@@ -94,22 +108,50 @@ class CrowdSourcing:
                 print(e)
 
         return name
+    
 
-    def repeated_form(self, name):
+    def repeated_form(self, name, f_contents):
+        if name.title() in f_contents:
+            print(f"I'm Sorry {name.title()}, but It seems like you have already taken this survey!\nYou can't take it again\nIf you think this is an error\nThen Please see the Owner\nFor Help.")
+            self.isTaken = True
+        else:
+            print(f"\nHello, {name.title()} It's seems like it is your first time taking this survey! Hello!\n")
+            self.isTaken = False
 
-        with open('/Users/avyukt/Desktop/Python/School/Projects/Crowd-Sourcing/names.txt', 'r') as f:
-            f_contents = f.read()
-
-            if name.title() in f_contents:
-                print(f"I'm Sorry {name.title()}, but It seems like you have already taken this survey!\nYou can't take it again\nIf you think this is an error\nThen Please see the Owner\nFor Help.")
-                self.isTaken = True
-            else:
-                print(f"\nHello, {name.title()} It's seems like it is your first time taking this survey! Hello!\n")
-                self.isTaken = False
 
     def append_name(self, name):
-        with open('/Users/avyukt/Desktop/Python/School/Projects/Crowd-Sourcing/names.txt', 'a') as f:
-            f.write(name.title() + '/n')
+        with open(self.names_txt, 'a') as f:
+            f.write(name.title() + '\n')
+
+
+    def debug(self):
+        with open(self.names_txt, 'r') as f:
+            lines = f.readlines()
+            print("Current names in the file:\n------------------------------------------\n")
+            print(''.join(lines))  # print the names
+
+        del_names = input("\nPlease enter the name that you would like to delete from the file: ").title()
+
+        new_lines = [line for line in lines if line.strip() != del_names]
+
+        with open(self.names_txt, 'w') as f:
+            for line in new_lines:
+                f.write(line)
+
+        if len(lines) == len(new_lines):
+            print("\nName does not exist in file.")
+        else:
+            print(f"\nDeleted name: {del_names}")
+
+        print(f"\nCurrent Names in file:\n{''.join(new_lines)}\n")
+
+
+    def dot(self, numoftimes):
+        time.sleep(0.5)
+        for _ in range(numoftimes):
+            print(".", end="", flush=True)
+            time.sleep(self.dot_delay)
+        print("\n")
 
     def main(self):
         self.intro()
@@ -120,15 +162,24 @@ class CrowdSourcing:
         else:
             full_name_joined = full_name
         
-        print(full_name)
-        print(full_name_joined)
+        # print(full_name)
+        # print(full_name_joined)
+        print("\n\n")
+       
+        with open(self.names_txt, 'r') as f:
+            f_contents = f.read()
 
-        self.repeated_form(full_name_joined)
+        self.repeated_form(full_name_joined, f_contents)
 
         if self.isTaken:
             quit()
         elif not(self.isTaken):
             self.append_name(full_name_joined)
+
+        # Start Survey
+        if not(self.isTaken):
+            print("Starting Survey", end='')
+            self.dot(3)
 
 
 if __name__ == "__main__":
