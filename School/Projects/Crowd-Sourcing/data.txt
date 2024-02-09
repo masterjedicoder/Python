@@ -14,7 +14,6 @@ O : A+ : 98.89 : True
 Lincoln Abraham : A : 95.01 : True
 George Washington : A : 95.45 : True
 Ayaan Jahid : A : 95.67 : False
-John Woods : A+ : 98.34 : True
 Uhj Uh N : A : 95.23 : False
 Amfredg Rgt : F : 50.45 : False
 Dmewf Edg : A++ : 100.0 : False
@@ -37,3 +36,4 @@ Dwayne Rocky : B : 89.72333333333334 : False
 Runnung Man : F : 70.85 : True
 Will Cary : A- : 94.66666666666667 : False
 John Bill Gtes Yadav : A++ : 100.0 : True
+John Woods : A- : 91.0 : True
