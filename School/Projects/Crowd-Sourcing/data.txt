@@ -37,3 +37,9 @@ Runnung Man : F : 70.85 : True
 Will Cary : A- : 94.66666666666667 : False
 John Bill Gtes Yadav : A++ : 100.0 : True
 John Woods : A- : 91.0 : True
+Name To Add For Survey : A : 98.31400000000001 : True
+Amiane Evyllien : A : 96.66000000000001 : False
+Dcw : A : 98.37 : False
+Richordson Richi : A+ : 99.25 : True
+Mreloading Man : A : 97.0 : False
+Ne En : A- : 94.43 : False

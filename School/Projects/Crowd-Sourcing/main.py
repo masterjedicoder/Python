@@ -1,4 +1,5 @@
 # Imports
+from decimal import DivisionByZero
 import time
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -21,7 +22,7 @@ class CrowdSourcing:
 
 
     def intro(self):
-        print("This program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
+        print("\nThis program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
         print("☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆")
         print("Please answer the following questions as truthfully as possible\n\n")
         
@@ -194,6 +195,8 @@ class CrowdSourcing:
                         break
                     else:
                         print("Please enter a rating between 1 and 10")
+                except DivisionByZero:
+                    print("Please enter a positive number")
                 except Exception as e:
                     print(e)
             
@@ -212,10 +215,15 @@ class CrowdSourcing:
         while True:
             try:
                 cur_mp = int(input("\n\nQuestion 2: What is the current marking period in school? [1-4]: "))
+                if not(cur_mp <= 4 and cur_mp >= 0):
+                    print("Please enter a number [1-4]")
+                    continue
                 for mp in range(cur_mp):
                     cmp = float(input(f"\nWhat was you overall marking period average for MP{mp+1}?: "))
                     self.mp_g.append(cmp)
                 break
+            except DivisionByZero:
+                print("Enter a positive number please.")
             except Exception as e:
                 print(e)
         return cr
@@ -329,7 +337,7 @@ class CrowdSourcing:
         plt.plot(x, p(x), "k--", label='Trend Line')
         
         # Update the legend to include the new lines
-        plt.legend(loc='upper left')
+        plt.legend(handles=[can_cook_patch, cannot_cook_patch], loc='upper left')
         
         # Add the additional information to the plot window
         plt.text(0.98, 0.02, f'Number of cooks: {num_cooks}\nNumber of non-cooks: {num_non_cooks}\nAverage grade (cooks): {avg_grade_cooks:.2f}\nAverage grade (non-cooks): {avg_grade_non_cooks:.2f}', transform=plt.gca().transAxes, horizontalalignment='right')
@@ -389,15 +397,35 @@ class CrowdSourcing:
 
 
             # self.isTaken = True
-            is_create_graph = str(input("Do you wish to create a graph? Enter [yes|no]: ")).lower()
-            if is_create_graph == "yes":
-                self.create_graph()
+            while True:
+                try:
+                    is_create_graph = str(input("Do you wish to create a graph? Enter [yes|no]: ")).lower()
+                    if is_create_graph == 'yes' or is_create_graph == 'no':
+                        if is_create_graph == "yes":
+                            self.create_graph()
+                            break
+                        else:
+                            break
+                    else:
+                        print("Please enter either [yes|no]")
+                        continue
+                except Exception as e:
+                    print(e)
             
-            try:
-                iscontinue  = str(input("Do you wish to start another survey? Enter [yes|no] to continue: ")).lower()
-            except KeyboardInterrupt:
-                print("\nProgram interrupted by a user. Exiting...")
-                return
+            while True:
+                try:
+                    iscontinue  = str(input("Do you wish to start another survey? Enter [yes|no] to continue: ")).lower()
+                    if iscontinue == 'yes' or iscontinue == 'no':
+                        break
+                    else:
+                        print("Please enter either [yes|no]")
+                        continue
+
+                except KeyboardInterrupt:
+                    print("\nProgram interrupted by a user. Exiting...")
+                    continue
+                except Exception as e:
+                    print(e)
 
             if iscontinue == "no":
                 print("Thank You! For your contribution! Heres a Cookie! 🍪")
