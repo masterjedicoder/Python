@@ -328,16 +328,16 @@ class CrowdSourcing:
         avg_grade_non_cooks = sum(grade for name, letter_grade, grade, can_cook in data if not can_cook) / num_non_cooks
 
         # Add a horizontal dotted line for the average grade of each group
-        plt.axhline(avg_grade_cooks, color='red', linestyle='dotted', label='Avg Grade (Cooks)')
-        plt.axhline(avg_grade_non_cooks, color='blue', linestyle='dotted', label='Avg Grade (Non-cooks)')
+        avg_grade_cooks_line = plt.axhline(avg_grade_cooks, color='red', linestyle='dotted', label='Avg Grade (Cooks)')
+        avg_grade_non_cooks_line = plt.axhline(avg_grade_non_cooks, color='blue', linestyle='dotted', label='Avg Grade (Non-cooks)')
 
         # Fit a trend line to the data
         z = np.polyfit(x, grades, 1)
         p = np.poly1d(z)
-        plt.plot(x, p(x), "k--", label='Trend Line')
-        
+        trend_line, = plt.plot(x, p(x), "k--", label='Trend Line')
+
         # Update the legend to include the new lines
-        plt.legend(handles=[can_cook_patch, cannot_cook_patch], loc='upper left')
+        plt.legend(handles=[can_cook_patch, cannot_cook_patch, avg_grade_cooks_line, avg_grade_non_cooks_line, trend_line], loc='upper left')
         
         # Add the additional information to the plot window
         plt.text(0.98, 0.02, f'Number of cooks: {num_cooks}\nNumber of non-cooks: {num_non_cooks}\nAverage grade (cooks): {avg_grade_cooks:.2f}\nAverage grade (non-cooks): {avg_grade_non_cooks:.2f}', transform=plt.gca().transAxes, horizontalalignment='right')
