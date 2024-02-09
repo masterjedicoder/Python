@@ -35,3 +35,5 @@ Mr. Woods : A : 97.82249999999999 : True
 Mexine Mexine : F : 60.0 : True
 Dwayne Rocky : B : 89.72333333333334 : False
 Runnung Man : F : 70.85 : True
+Will Cary : A- : 94.66666666666667 : False
+John Bill Gtes Yadav : A++ : 100.0 : True

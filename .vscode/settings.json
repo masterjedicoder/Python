@@ -6,11 +6,23 @@
     "doki.statusbar.name": "The Disastrous Life of Saiki K. + God of HighSchool",
     // End Doki ------------------------------------------------------------
     "cSpell.words": [
+        "arange",
+        "axhline",
         "boxlayout",
+        "cmap",
+        "horizontalalignment",
+        "iscontinue",
         "kivy",
+        "linestyle",
+        "mpatches",
+        "mplcursors",
+        "numoftimes",
+        "polyfit",
         "printl",
         "Tableux",
         "Vigenere",
-        "Vigenère"
+        "Vigenère",
+        "xlabel",
+        "ylabel"
     ]
 }
