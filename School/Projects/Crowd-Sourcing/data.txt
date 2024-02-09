@@ -1,0 +1,37 @@
+// Name | Grades | CanCook?
+Charie Brown : C : 80.45 : True
+Thomas The Train : A- : 92.34 : False
+Yu : A+ : 98.76 : True
+Saiki Kusuo : A- : 90.12 : True
+Autonomously Intelligent Fixed Artillery : A++ : 100.0 : True
+Gingka Hagane : B : 85.67 : False
+Dora The Explorer : A : 95.23 : True
+Garbage Man : C : 80.89 : False
+Clifford The Big Red Dog : A : 95.78 : False
+Q : A : 95.56 : False
+R : A : 95.34 : True
+O : A+ : 98.89 : True
+Lincoln Abraham : A : 95.01 : True
+George Washington : A : 95.45 : True
+Ayaan Jahid : A : 95.67 : False
+John Woods : A+ : 98.34 : True
+Uhj Uh N : A : 95.23 : False
+Amfredg Rgt : F : 50.45 : False
+Dmewf Edg : A++ : 100.0 : False
+Acisson Debry : A+ : 99.995 : True
+Wood Chuck : A : 97.89 : True
+Max Max Big Hro 6 : A- : 91.262 : False
+John Cena : F : 78.24 : False
+Willian Carey : A- : 92.28000000000002 : False
+Vincent Rapidash : A : 97.79 : True
+Yes This Is My Name : F : 0.0 : False
+Changsik The Red Dragon : A+ : 99.6725 : True
+Stuf Not Name : F : 0.0 : True
+Mr. Mime : F : 66.66666666666667 : True
+Mine Not Yours : A++ : 100.0 : True
+Steep Man : B : 87.26766666666667 : True
+Avyukt Yadav : A : 97.8 : False
+Mr. Woods : A : 97.82249999999999 : True
+Mexine Mexine : F : 60.0 : True
+Dwayne Rocky : B : 89.72333333333334 : False
+Runnung Man : F : 70.85 : True
