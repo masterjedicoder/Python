@@ -10,6 +10,14 @@ import numpy as np
 from flask import Flask
 
 
-if __name__ == "__main__":
+app = Flask(__name__)
+
+@app.route('/') # type: ignore
+def home():
+    # Your code here. For example:
     cs = CrowdSourcing()
-    cs.main()
+    result = cs.main()
+    return result
+
+if __name__ == '__main__':
+    app.run(debug=True)
