@@ -44,3 +44,6 @@ Richordson Richi : A+ : 99.25 : True
 Mreloading Man : A : 97.0 : False
 Ne En : A- : 94.43 : False
 Mdwq Ewf : F : 52.0 : False
+Hi Hello : B : 88.5 : False
+Maine Man : A- : 90.0 : False
+Max Vr : A : 95.0 : False
