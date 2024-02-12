@@ -6,6 +6,13 @@ import matplotlib.patches as mpatches
 import mplcursors
 import numpy as np
 
+from pywebio.input import input
+from pywebio.input import *
+from pywebio.output import put_text as print
+from pywebio.output import *
+
+
+
 class CrowdSourcing:
     def __init__(self):
         self.n_isRunning = True
@@ -15,13 +22,14 @@ class CrowdSourcing:
 
         self.dot_delay = 1
 
-        self.names_txt = "/Users/avyukt/Desktop/Python/School/Projects/Crowd-Sourcing/names.txt"
-        self.data_txt = "/Users/avyukt/Desktop/Python/School/Projects/Crowd-Sourcing/data.txt"
+        self.names_txt = "names.txt"
+        self.data_txt = "data.txt"
 
         self.mp_g = []
 
 
     def intro(self):
+        style(put_text('Survey'),'font-size: 50px; font-family: verdana; text-decoration: underline; text-weight: bold; color: red; text-align: center')
         print("\nThis program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
         print("☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆")
         print("Please answer the following questions as truthfully as possible\n\n")
@@ -39,11 +47,11 @@ class CrowdSourcing:
                 # If the user doesn't have one name
                 if not(self.one_name):
                     # Ask for the user's full name
-                    name = input("Please enter your full name: ").strip().split(" ")
+                    name = input("Please enter your full name: ", type=TEXT, required=True).strip().split(" ")
                 
                     # De-bug Mode
                     if "debug" in name:
-                        print("Debug Mode is on", end='')
+                        print("Debug Mode is on")#, end='')
                         self.dot(3)
                         print("You can delete any names from the next list of names: ")
                         self.debug_names()
@@ -101,11 +109,11 @@ class CrowdSourcing:
                     # If the user has one name
                     if self.one_name:
                         # Confirm that the user has only one name
-                        check = str(input("It seems like you only have one name is that right?\nEnter [yes|no] to continue: ")).lower()
+                        check = str(input("It seems like you only have one name is that right?\nEnter [yes|no] to continue: "), type=TEXT, required=True).lower()
                         if check == "yes":
                             print("Thank You for confirming!")
                             # Ask for the name
-                            name = input("Please enter your name: ").lower()
+                            name = input("Please enter your name: ", type=TEXT, required=True).lower()
                             if ' ' in name:
                                 print("Stop Trolling, You said you have only one name but entered multiple names.\n")
                                 # Reset one_name to False to ask for the full name again
@@ -174,16 +182,17 @@ class CrowdSourcing:
 
         print(f"\nCurrent Names in file:\n{''.join(new_lines)}\n")
 
-        print("\nDebug Mode Terminated", end='')
+        print("\nDebug Mode Terminated")#, end='')
         self.dot(3)
 
 
     def dot(self, numoftimes):
         time.sleep(0.5)
+        dots = ""
         for _ in range(numoftimes):
-            print(".", end="", flush=True)
+            dots += "."
             time.sleep(self.dot_delay)
-        print("\n")
+        print(dots + "\n")
 
 
     def cooking_ratings(self):
@@ -261,7 +270,46 @@ class CrowdSourcing:
 
 
     def rule_op(self, grades, can_cook):
-        pass
+        """These messages are a placeholder right now
+
+        Args:
+            grades (str): F, C, B, A-, A, A+, A++
+            can_cook (bool): Can you cook ar not
+
+        Returns:
+            str: a unique message based on results
+        """
+        if grades == 'A++' and can_cook:
+            message = "Incredible! Your grades are top-notch and you can cook! 🌟🍳"
+        elif grades == 'A++' and not can_cook:
+            message = "Fantastic! You're at the top of your class! How about trying out cooking next? 🌟🍽️"
+        elif grades == 'A+' and can_cook:
+            message = "Excellent! You're doing great in your studies and you can cook! Keep it up! 💪🍳"
+        elif grades == 'A+' and not can_cook:
+            message = "Awesome! Your grades are excellent! Cooking could be a fun new challenge for you! 💪🍽️"
+        elif grades == 'A' and can_cook:
+            message = "Great job! You're acing your studies and you can cook! That's impressive! 🏅🍳"
+        elif grades == 'A' and not can_cook:
+            message = "Good job on your grades! Cooking could be a fun new challenge for you! 🏅🍽️"
+        elif grades == 'A-' and can_cook:
+            message = "Well done! You're doing well in your studies and you can cook! Keep going! 📘🍳"
+        elif grades == 'A-' and not can_cook:
+            message = "Nice work on your grades! Have you considered learning to cook? It's a useful skill! 📘🍽️"
+        elif grades == 'B' and can_cook:
+            message = "Good effort! You're making progress in your studies and you can cook! 📗🍳"
+        elif grades == 'B' and not can_cook:
+            message = "You're doing well in your studies! Why not try cooking as a new skill? 📗🍽️"
+        elif grades == 'C' and can_cook:
+            message = "Keep going! You're learning and growing, and you can cook! That's great! 📙🍳"
+        elif grades == 'C' and not can_cook:
+            message = "You're making progress! Keep studying and maybe try cooking as a new hobby! 📙🍽️"
+        elif grades == 'F' and can_cook:
+            message = "Don't worry, everyone has room to improve. And hey, you can cook! That's something to be proud of! 📕🍳"
+        elif grades == 'F' and not can_cook:
+            message = "Remember, failure is just another stepping stone to success. And cooking could be a fun new skill to learn! 📕🍽️"
+
+        return message
+
 
 
     def create_graph(self):
@@ -382,20 +430,21 @@ class CrowdSourcing:
 
             # Start Survey
             if not(self.isTaken):
-                print("Starting Survey", end='')
+                print("Starting Survey")#, end='')
                 self.dot(3)
                 cook_rates = self.start_survey()
                 grades, avg_mp, can_cook = self.rules(cook_rates)
                 print("\n\nGrades: ", grades)
                 print("Can Cook: ", can_cook)
 
-                self.rule_op(grades, can_cook)
+                message = self.rule_op(grades, can_cook)
                 self.append_name(full_name_joined)
                 self.store_data(full_name_joined, grades, avg_mp, can_cook)
+                print("\n"+message+"\n\n")
 
 
 
-
+            """
             # self.isTaken = True
             while True:
                 try:
@@ -411,10 +460,10 @@ class CrowdSourcing:
                         continue
                 except Exception as e:
                     print(e)
-            
+            """
             while True:
                 try:
-                    iscontinue  = str(input("Do you wish to start another survey? Enter [yes|no] to continue: ")).lower()
+                    iscontinue  = str(input("\nDo you wish to start another survey? Enter [yes|no] to continue: ")).lower()
                     if iscontinue == 'yes' or iscontinue == 'no':
                         break
                     else:

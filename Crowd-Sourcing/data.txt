@@ -47,3 +47,14 @@ Mdwq Ewf : F : 52.0 : False
 Hi Hello : B : 88.5 : False
 Maine Man : A- : 90.0 : False
 Max Vr : A : 95.0 : False
+Em Em : A- : 90.0 : False
+Greater Good : A- : 93.5 : False
+Great Max Of Eternity : A- : 92.0 : False
+Mater Macqueen : F : 49.0 : False
+Most Talaetn : A- : 90.0 : False
+Hello Leo : A- : 90.0 : False
+Maxsiv Grw : A- : 91.0 : False
+Max Maple : A- : 90.0 : False
+John Adams : F : 60.0 : False
+William Carey : F : 19.5 : True
+Kml : A : 97.66666666666667 : True
