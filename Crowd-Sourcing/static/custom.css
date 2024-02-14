@@ -1,14 +1,22 @@
 body {
     background-image: url("/static/wallpapers.jpeg");
-    background-color: powderblue;
+    background-color: #d4f0fc;
     font-family: 'Tangerine', serif;
     text-shadow: 4px 4px 4px #aaa;
 }
 
 .pywebio-session .input {
+    width: 2% !important; /* Adjusts as needed */
     background-color: #509161 !important;
 }
 
+
 * {
     font-size: 25px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        filter: invert(95%);
+    }
 }

@@ -1,6 +1,7 @@
 from flask import url_for
+from pywebio.input import *
 from pywebio.output import *
-from pywebio.session import run_js
+from pywebio.session import *
 
 class Customization:
     def __init__(self, fav, logo, wallpaper):
@@ -21,7 +22,7 @@ class Customization:
         link.href = '{url_for('static', filename=self.fav)}';
         document.head.appendChild(link);
         ''')
-        
+
     # Wallpaper
     def wallpaper(self):
         wallpaper_url = url_for('static', filename=self.wallpaper)
@@ -47,7 +48,7 @@ class Customization:
     def input_bg_color(self):
         run_js("""
         setTimeout(function() {
-            $('.pywebio-session .input').css('background-color', '#509161 !important');
+            $('.pywebio-session .input').css('background-width: 2%' !important');
         }, 1000);
         """)
 
@@ -100,20 +101,57 @@ class Customization:
 
 
     def run(self):
-        #self.title()
-        #self.custom_logo()
+        put_html('<div class="nightowl-daylight"></div>')
+        put_html("""
+        <script type="module">
+            import {createNightowl} from '@bufferhead/nightowl'
+
+            // Check local storage for dark mode setting
+            var defaultMode = localStorage.getItem('darkMode') === 'true' ? 'dark' : 'light';
+
+            createNightowl({
+                defaultMode: defaultMode,
+                toggleButtonMode: 'newState',
+                onModeChange: function(newMode) {
+                    // Save dark mode setting in local storage
+                    localStorage.setItem('darkMode', newMode === 'dark');
+                }
+            })
+        </script>
+        """)
+        put_html("""
+        <style>
+        body {
+            background-image: url("/static/wallpapers.jpeg");
+            background-color: #d4f0fc;
+            font-family: 'Tangerine', serif;
+            text-shadow: 4px 4px 4px #aaa;
+        }
+
+        .pywebio-session .input {
+            width: 2% !important; /* Adjusts as needed */
+            background-color: #509161 !important;
+        }
+
+        * {
+            font-size: 25px !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                filter: invert(95%);
+            }
+        }
+        </style>
+        
+        """)
+        run_js("""
+        var script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://cdn.jsdelivr.net/npm/@bufferhead/nightowl@0.0.12/dist/nightowl.js';
+        document.head.appendChild(script);
+        """)
+
         self.first_alert_msg()
         self.footer()
         self.auto_scroll()
-        #self.custom_font_size()
-        #self.custom_font()
-        # Favicon
-        # Custom Logo
-        # Alert
-        # Change Footer
-        # Font Size
-        # Change BG Color
-        #self.input_bg_color()
-        #self.bg_color()
-        #self.favicon()
-        #self.wallpaper()

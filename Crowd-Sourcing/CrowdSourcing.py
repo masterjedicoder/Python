@@ -1,6 +1,7 @@
 # Imports
 from decimal import DivisionByZero
 import time
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import mplcursors
@@ -311,7 +312,7 @@ class CrowdSourcing:
         return message
 
 
-
+    """
     def create_graph(self):
         with open(self.data_txt, 'r') as f:
             lines = f.readlines()
@@ -349,13 +350,13 @@ class CrowdSourcing:
 
 
         # Create a line plot with different colors for the two groups
-        """
+        '''
         for i in range(len(grades)):
             if can_cook_list[i]:
                 plt.plot(x[i:i+2], grades[i:i+2], color='red')
             else:
                 plt.plot(x[i:i+2], grades[i:i+2], color='blue')
-        """
+        '''
 
         # Add labels and a legend
         plt.xlabel('Student Index')
@@ -396,7 +397,7 @@ class CrowdSourcing:
         
         # Show the plot
         plt.show()
-
+    """
 
     """
     def grade_to_value(self, grade):
