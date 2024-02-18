@@ -49,3 +49,4 @@ Maine Man : A- : 90.0 : False
 Max Vr : A : 95.0 : False
 New Name Add : B : 89.0 : False
 Man Ik : A- : 90.0 : False
+Inesh Sharma : A : 96.75 : True

@@ -218,7 +218,7 @@ class CrowdSourcing:
                 if not(cur_mp <= 4 and cur_mp >= 0):
                     print("Please enter a number [1-4]")
                     continue
-                for mp in range(cur_mp):
+                for mp in range(cur_mp-1):
                     cmp = float(input(f"\nWhat was you overall marking period average for MP{mp+1}?: "))
                     self.mp_g.append(cmp)
                 break
@@ -441,3 +441,6 @@ class CrowdSourcing:
                     """)
                 print("\n\n\n##########################################################################################")
                 self.isTaken = False
+
+
+CrowdSourcing().main()

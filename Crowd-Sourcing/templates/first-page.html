@@ -46,8 +46,9 @@
 
     <script src="/static/script.js"></script>
     <script type="module">
+        import {createNightowl} from '@bufferhead/nightowl'
+        
         window.onload = function() {
-            import {createNightowl} from '@bufferhead/nightowl'
 
             // Check local storage for dark mode setting
             var defaultMode = localStorage.getItem('darkMode') === 'true' ? 'dark' : 'light';

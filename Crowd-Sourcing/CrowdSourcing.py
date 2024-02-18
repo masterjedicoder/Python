@@ -30,7 +30,7 @@ class CrowdSourcing:
 
 
     def intro(self):
-        style(put_text('Survey'),'font-size: 50px; font-family: verdana; text-decoration: underline; text-weight: bold; color: red; text-align: center')
+        put_text('Survey').style('color: red; font-size: 400px; font-family: Lucida Handwriting; text-decoration: underline; text-weight: bold; text-align: center; text-transform: capitalize; text-shadow: 2px 2px 5px black;')
         print("\nThis program is too see if there is a correlation between\nKnowing how to cook and avg grades.\n\nYou will be asked on how you rate yourself on\na scale of 1☆ to 10☆")
         print("☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆ ☆")
         print("Please answer the following questions as truthfully as possible\n\n")
@@ -192,7 +192,7 @@ class CrowdSourcing:
         dots = ""
         for _ in range(numoftimes):
             dots += "."
-            time.sleep(self.dot_delay)
+            time.sleep(self.dot_delay, flush=True)
         print(dots + "\n")
 
 

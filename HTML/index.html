@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>First Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@bufferhead/nightowl@0.0.12/dist/nightowl.js"></script>
+</head>
+
+<body>
+    <div class="nightowl-daylight"></div>
+
+    <div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+     </div>
+    
+    
+     <div class="button">
+        <button class="btn-hover a">Survey</button>
+        <button class="btn-hover b">Graph</button>
+        <script type="text/javascript">
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+
+                    let x = e.clientX - e.target.offsetLeft;
+                    let y = e.clientY - e.target.offsetTop;
+
+                    let ripples = document.createElement('span');
+                    ripples.style.left = x + 'px';
+                    ripples.style.top = y + 'px';
+                    this.appendChild(ripples);
+
+                    setTimeout(() => {
+                        ripples.remove();
+                    }, 1000)
+                })
+            })
+        </script>
+    </div>
+
+    
+
+
+    <script src="script.js"></script>
+    <script type="module">
+        import {createNightowl} from '@bufferhead/nightowl'
+        window.onload = function() {
+
+            // Check local storage for dark mode setting
+            var defaultMode = localStorage.getItem('darkMode') === 'true' ? 'dark' : 'light';
+
+            createNightowl({
+                defaultMode: defaultMode,
+                toggleButtonMode: 'newState',
+                onModeChange: function(newMode) {
+                    // Save dark mode setting in local storage
+                    localStorage.setItem('darkMode', newMode === 'dark');
+                }
+            })
+        }
+    </script>
+</body>
+</html>
